@@ -8,7 +8,7 @@ in the same weeks as the class. Product complete by **Jan 5, 2027**; presentatio
 - Eden answers by editing the named file on GitHub (phone or desktop) and committing.
 
 ## Turn 1 · Module 10, specifications and the spiral (lesson 6, Dec 1)
-- [ ] 1. [agent] from Dec 1. Scaffold: Vite + React + strict TS, Vitest, fast-check, ESLint, Prettier, `.env.example`, `.gitignore` for secrets.
+- [x] 1. [agent] from Dec 1. Scaffold: Vite + React + strict TS, Vitest, fast-check, ESLint, Prettier, `.env.example`, `.gitignore` for secrets.
 - [ ] 2. [agent] from Dec 2. Gate: GitHub Actions running typecheck, lint and tests on every push and PR.
 - [ ] 3. [agent] from Dec 3. Reverse interview on spec v1 (`docs/prompts/reverse-interview.md`) → `docs/review/turn-1-questions.md`.
 - [ ] 4. [Eden] by Dec 5. Answer `docs/review/turn-1-questions.md`.
