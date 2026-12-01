@@ -1,6 +1,8 @@
 # Basketball Pickup Teams 🏀
 
-Balanced teams for pickup basketball, in seconds, from your phone.
+Organize recurring pickup basketball games: who's coming, balanced teams in seconds, and a shared record of results and ratings, from your phone.
+
+Stack: React + TypeScript (PWA), Supabase (Postgres, Auth, Edge Functions API), Vitest, fast-check, Playwright.
 
 Individual project for the Agentic Software Engineering course (HIT).
 

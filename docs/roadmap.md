@@ -1,54 +1,49 @@
 # Roadmap
 
-Target: product complete by **early January 2027**; the rest of the semester (to end of January)
-applies each new course module to the project.
+Aligned to the course schedule: each stage starts no earlier than its date, so the project follows the same steps
+in the same weeks as the class. Product complete by **Jan 5, 2027**; presentations on **Jan 12, 2027**.
 
-Stages marked **[agent]** are done by a scheduled agent run (one stage per day in December).
-Stages marked **[Eden]** need a human decision or real-world use, and the agent waits for them.
-Every [agent] stage is done on its own branch and merged through a pull request after CI passes,
-and adds an entry to `docs/agent-log.md`.
+- **[agent]** stages are done by the scheduled agent run, one per day, on a branch merged through a PR with green CI.
+- **[Eden]** stages need a human decision or real use; the agent waits for them and sends a reminder.
+- Eden answers by editing the named file on GitHub (phone or desktop) and committing.
 
-How Eden answers: open the file named in the stage (on GitHub, phone or desktop),
-write the answer under each question, and commit.
+## Turn 1 · Module 10, specifications and the spiral (lesson 6, Dec 1)
+- [ ] 1. [agent] from Dec 1. Scaffold: Vite + React + strict TS, Vitest, fast-check, ESLint, Prettier, `.env.example`, `.gitignore` for secrets.
+- [ ] 2. [agent] from Dec 2. Gate: GitHub Actions running typecheck, lint and tests on every push and PR.
+- [ ] 3. [agent] from Dec 3. Reverse interview on spec v1 (`docs/prompts/reverse-interview.md`) → `docs/review/turn-1-questions.md`.
+- [ ] 4. [Eden] by Dec 5. Answer `docs/review/turn-1-questions.md`.
+- [ ] 5. [agent] from Dec 4. Write `docs/spec/spec-v1.1.md` from the answers (approved v1), then implement `src/domain/balance.ts`, tests first.
+- [ ] 6. [agent] from Dec 5. Gate proof: break one test on a branch, open a PR, confirm CI is red, record the link, close without merging.
+- [ ] 7. [agent] from Dec 6. Draft `docs/spec/spec-v2.md`: database schema, auth, API endpoints, screens (from the framing's definition of done).
 
-## Spiral turn 1: balanced split (spec v1), Dec 1–7
-- [ ] 1. [agent] Dec 1. Scaffold: Vite + React + strict TypeScript, Vitest, fast-check, ESLint, Prettier; scripts `dev`, `test`, `typecheck`, `lint`; folder structure from CLAUDE.md.
-- [ ] 2. [agent] Dec 2. Gate: GitHub Actions running typecheck, lint and tests on every push and pull request.
-- [ ] 3. [agent] Dec 3. Gate proof: on a branch, break one test on purpose, open a PR, confirm CI goes red, record the run link in the agent log, close the PR without merging.
-- [ ] 4. [agent] Dec 4. Implement spec v1 in `src/domain/balance.ts`, tests first (acceptance table, brute-force reference, every-player-once property, determinism).
-- [ ] 5. [agent] Dec 5. Review against spec v1; write `docs/review/turn-1-questions.md`, one question per gap or ambiguity.
-- [ ] 6. [Eden] by Dec 6. Answer `docs/review/turn-1-questions.md`.
-- [ ] 7. [agent] Dec 7. Write `docs/spec/spec-v2.md` from the answers. Mark v1 as superseded.
+## Turn 2 · Module 11, context engineering (lesson 7, Dec 8)
+- [ ] 8. [agent] from Dec 8. Context engineering: per-directory `CLAUDE.md` for `src/domain`, `supabase/`, `tests/`; review the root file for contradictions; Claude Code permissions in `.claude/settings.json` (least privilege).
+- [ ] 9. [agent] from Dec 8. Reverse interview on spec v2 → `docs/review/turn-2-questions.md`.
+- [ ] 10. [Eden] by Dec 9. Answer turn-2 questions. Create a free Supabase project and add its URL and anon key as GitHub Actions secrets and in the deploy settings (never in the repo).
+- [ ] 11. [agent] from Dec 9. Database: migrations for groups, members, players, game sessions, attendance, games, rating history; row-level security on every table; RLS tests.
+- [ ] 12. [agent] from Dec 10. API: Edge Functions `split-teams` and `record-result` (server-side ratings, zero-sum Elo), with tests; `docs/api.md`.
+- [ ] 13. [agent] from Dec 11. Design system (`docs/design.md`): tokens, typography, base components, light and dark mode.
+- [ ] 14. [agent] from Dec 12. Screens: sign-in, group, game session with attendance, teams, record result.
+- [ ] 15. [Eden] by Dec 14. Connect the repo to Netlify or Vercel; put the live URL in the README.
 
-## Spiral turn 2: product core (spec v2), Dec 8–19
-- [ ] 8. [agent] Design system: color tokens, typography, spacing, base components (Button, Card, Input), mobile-first, light and dark mode. Write `docs/design.md`.
-- [ ] 9. [agent] Rating update (Elo-style, zero-sum) in `src/domain/rating.ts`, tests first.
-- [ ] 10. [agent] Storage service over localStorage with a versioned schema and migration, with tests.
-- [ ] 11. [agent] Players screen: add, edit and mark players present.
-- [ ] 12. [agent] Teams screen: split, waiting list, record result, ratings update.
-- [ ] 13. [agent] End-to-end tests (Playwright) of the main flow at 375px width, added to CI.
-- [ ] 14. [Eden] by Dec 14. Connect the repo to Netlify or Vercel so `main` deploys automatically; put the URL in the README.
-- [ ] 15. [agent] PWA: installable on the phone's home screen, works offline at the court.
-- [ ] 16. [Eden] by Dec 18. Use the app on your phone in a real pickup game. Write what was missing or annoying in `docs/review/turn-2-feedback.md`.
-- [ ] 17. [agent] Write `docs/spec/spec-v3.md` from that feedback. Mark v2 as superseded.
+## Turn 2 hardening · Modules 12–13, safety and verification (lesson 8, Dec 15)
+- [ ] 16. [agent] from Dec 15. Safety and recovery: `docs/recovery.md` (how to roll back a deploy, a migration, a bad merge); migration rollback tested.
+- [ ] 17. [agent] from Dec 15. Verification: Playwright E2E of the main flow at 375px in CI, coverage threshold (domain ≥ 90%) in CI.
+- [ ] 18. [Eden] by Dec 16. GitHub → Settings → Branches: protect `main`, require the CI checks to pass before merge ("no gate, no merge").
+- [ ] 19. [Eden] by Dec 19. Use the app in a real pickup game; write what was missing or annoying in `docs/review/turn-2-feedback.md`.
 
-## Spiral turn 3: real-use requirements (spec v3), Dec 20–23
-- [ ] 18. [agent] Implement spec v3, first part (expected: players who must or must not be together), tests first.
-- [ ] 19. [agent] Implement spec v3, second part (expected: late arrivals, "winner stays", waiting-list rotation), tests first.
-- [ ] 20. [agent] Review against spec v3; write `docs/review/turn-3-questions.md` if anything is open.
-- [ ] 21. [Eden] by Dec 23. Answer turn-3 questions (or write "none").
+## Turn 3 · Modules 14–15, multi-agent work (lesson 9, Dec 22)
+- [ ] 20. [agent] from Dec 20. Write `docs/spec/spec-v3.md` from the feedback, then reverse interview → `docs/review/turn-3-questions.md`.
+- [ ] 21. [Eden] by Dec 22. Answer turn-3 questions.
+- [ ] 22. [agent] from Dec 22. Implement spec v3 with a multi-agent workflow (implementer agent + independent reviewer agent); document the decomposition and whether the extra cost was justified in `docs/decisions/`.
+- [ ] 23. [agent] from Dec 23. PWA: installable, offline attendance view; leaderboard and rating history screens.
 
-## Hardening: professional finish, Dec 24 – Jan 3
-- [ ] 22. [agent] Accessibility: automated axe checks in the E2E tests, keyboard and screen-reader labels, contrast.
-- [ ] 23. [agent] Performance: benchmark test (15 players split in under 200 ms) and Lighthouse CI budgets in the pipeline.
-- [ ] 24. [agent] Security: input validation, security headers (CSP), `npm audit` in CI, findings in `docs/audit.md`.
-- [ ] 25. [agent] Coverage gate: domain code coverage at least 90%, enforced in CI.
-- [ ] 26. [agent] UX polish: empty states, error states, confirmations for destructive actions, loading feedback.
-- [ ] 27. [agent] Architecture decisions: `docs/decisions/` with a short record for each major choice (exhaustive search, Elo, localStorage, PWA).
-- [ ] 28. [agent] Traceability: README table mapping each definition-of-done item to its test or check; final README.
-- [ ] 29. [Eden] by Jan 3. Final read-through on the phone; confirm all gates are green and the deployed site works.
+## Review and security · Modules 16–17 (lesson 10, Dec 29)
+- [ ] 24. [agent] from Dec 29. Merge-Readiness Pack: PR template with the pack's checklist; a full review of the codebase against it in `docs/review/merge-readiness.md`; fix findings.
+- [ ] 25. [agent] from Dec 30. Security: OWASP review including agentic risks (prompt injection into the agent through repo content, least privilege, audit trail), RLS re-test, `npm audit` and secret scanning in CI, security headers; `docs/audit.md`.
+- [ ] 26. [agent] from Dec 31. Accessibility (axe in E2E) and performance (benchmark, Lighthouse budgets in CI).
 
-## Semester phase: apply each course module, Jan 4 – end of January
-Weekly. Eden writes the module covered in class that week in `docs/review/module-notes.md`;
-the agent applies that module's practice to this project (review, verification, security, multi-agent, and so on),
-with a pull request and an agent-log entry. If no note is written that week, the agent does a general review pass.
+## Market · Modules 18–19 (lesson 11, Jan 5)
+- [ ] 27. [agent] from Jan 2. Architecture decision records in `docs/decisions/`; README for a human engineer with live URL, architecture diagram and a table mapping each definition-of-done item to its test.
+- [ ] 28. [agent] from Jan 5. Business pitch `docs/pitch.md`: problem, target users, market, business model (free for players; paid tier for organizers, leagues and community centers), unit economics of hosting, competitors, go-to-market.
+- [ ] 29. [Eden] by Jan 9. Final read-through on the phone; prepare the Jan 12 presentation (deck from the pitch and the trail); confirm the deadline with the lecturer.
