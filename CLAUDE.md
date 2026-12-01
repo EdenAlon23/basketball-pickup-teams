@@ -34,7 +34,9 @@ docs/           framing, specs (one file per version), agent log
 5. Keep changes small, one concern per change, so each can be its own commit.
 6. Do not add dependencies without saying why.
 
-## Workflow (for the human)
+## Workflow
+- One roadmap stage per branch (`stage-N-short-name`), merged into `main` through a pull request only after CI passes. Use merge commits, not squash, so each atomic commit stays in the history.
+- Commit messages follow Conventional Commits (`feat:`, `fix:`, `test:`, `ci:`, `docs:`, `spec:`, `chore:`).
 - Commit before every agent run.
 - After each run, add an entry to `docs/agent-log.md`.
 - When a run reveals a new requirement, write the next spec version (`spec-vN.md`) instead of editing the old one.
