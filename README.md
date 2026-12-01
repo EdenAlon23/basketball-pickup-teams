@@ -13,4 +13,8 @@ Individual project for the Agentic Software Engineering course (HIT).
 - Roadmap: [`docs/roadmap.md`](docs/roadmap.md)
 
 ## Status
-Spiral turn 1: spec v1 written, implementation not started.
+Spiral turn 1: spec v1 written; project scaffold in place (stage 1), domain logic not started.
+
+## Develop
+Node 22. `npm install`, then `npm run dev` · `npm test` · `npm run typecheck` · `npm run lint` · `npm run build`.
+Copy `.env.example` to `.env.local` for Supabase settings (never commit it).
