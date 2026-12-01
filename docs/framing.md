@@ -1,44 +1,52 @@
 # Framing — Pickup Teams
 
-## Problem statement
-Pickup basketball games start with 10–15 players and a few minutes of arguing over who plays with whom.
-Teams picked by captains or by "shooting for teams" are often lopsided: one team wins 21–6, the game is
-boring for everyone, and the stronger players stay together night after night.
+Framing document in the four parts of Chapter 6: problem statement, stakeholders, definition of done, out of scope.
 
-Pickup Teams is a mobile-first web app, used by one organizer on a phone at the court, that splits
-the players who showed up into balanced teams in seconds, and learns each player's real level from
-game results over time.
+## 1. Problem statement
+Every week, thousands of amateur players organize pickup games (basketball first, then football and
+volleyball) through WhatsApp groups. The same problems repeat every time:
 
-## Users
-- **Organizer** (primary): the person holding the phone at the court. Enters who showed up, gets teams, records the result.
-- **Players** (secondary): see the teams on the organizer's screen. They do not log in.
+- **Who is coming?** Attendance is collected by scrolling a chat ("I'm in", "maybe", "+1"), so the
+  organizer never knows until tip-off whether there will be 8 players or 16.
+- **Unfair teams.** Teams are picked by captains or at random, so games are often lopsided (21–6),
+  the same strong players end up together, and weaker players stop coming.
+- **No memory.** Nobody keeps results, so there is no fair, shared picture of each player's level,
+  and every argument about "balanced" starts from zero.
 
-## Definition of done (testable)
-Each item has an automated test or a manual check listed next to it.
+The situation to change: a recurring pickup group has no shared, trustworthy record of who is coming,
+how strong each player is, and how games turned out, so organizing takes effort and games are often unfair.
 
-1. **Balanced split.** Given N players (6 ≤ N ≤ 15) with ratings, the app returns teams of 5 (plus a
-   waiting list when N > 10) where the difference between the teams' rating sums is the smallest
-   possible. → unit test comparing against a brute-force reference on random inputs.
-2. **Valid output.** Every present player appears exactly once (in a team or on the waiting list);
-   no player appears twice. → property-based test.
-3. **Deterministic.** The same players and the same seed always produce the same teams. → unit test.
-4. **Rating update.** After a result is recorded, winners' ratings go up, losers' go down, and the
-   total rating of the 10 players who played is unchanged (zero-sum). → unit test.
-5. **Persistence.** Players and ratings survive a page reload. → integration test.
-6. **Mobile.** Every screen is usable at 375px width with no horizontal scroll, and tap targets are
-   at least 44px. → manual check, recorded in `docs/agent-log.md`.
-7. **Speed.** Splitting 15 players takes under 200 ms on a mid-range phone. → benchmark test.
-8. **Gates pass.** CI (typecheck, lint, tests) is green on `main`.
+## 2. Stakeholders
+| Stakeholder | Interest |
+|---|---|
+| Organizer (primary user) | Knows who is coming; gets fair teams in seconds; less chat management |
+| Regular players | Fair, competitive games; see their own rating and history |
+| Occasional / new players | Join a group easily; are placed fairly without a known rating |
+| Court owners (municipality, school, community center) | Not employed by the project, but games depend on court availability and their rules |
+| WhatsApp | The existing channel; the app must work alongside it (share links), not replace it |
+| Supabase / hosting provider | Database, auth and API run on their free tier; their limits bound the design |
+| Course lecturer | Grades the process trail: spec, context, gates, review, history |
 
-## Out of scope
-- User accounts, login, or multi-device sync
+## 3. Definition of done (testable)
+Each item names how it is checked.
+
+1. **Groups.** An organizer can create a group and invite players with a link; players join with an email magic link. → E2E test.
+2. **Attendance.** For each game session, players mark in / out / maybe, and the organizer sees a live count. → E2E test.
+3. **Balanced split.** Given the checked-in players (6–15), the API returns two teams of up to 5 plus a waiting list,
+   with the minimum possible difference in total rating. → unit test against a brute-force reference on random inputs.
+4. **Valid output.** Every checked-in player appears exactly once (team or waiting list). → property-based test.
+5. **Ratings.** Recording a result updates the ratings of the players who played; the sum of their ratings is unchanged (zero-sum). → unit test.
+6. **Server authority.** Ratings and results can only change through the API, never by a direct client write; a non-member cannot read a group's data. → database row-level-security tests.
+7. **History.** Each player sees their rating over time and past games; the group sees a leaderboard. → integration test.
+8. **Mobile.** Every screen works at 375px width with no horizontal scroll, tap targets ≥ 44px. → E2E test at 375px.
+9. **Speed.** Splitting 15 players takes under 200 ms. → benchmark test.
+10. **Gates.** No change reaches `main` without passing CI: typecheck, lint, unit, E2E, coverage threshold, dependency and secret scanning. → branch protection plus CI.
+
+## 4. Out of scope
+- Payments, court booking or renting
+- In-app chat (WhatsApp stays the chat; the app shares links into it)
 - Live in-game stats (points, rebounds, assists)
-- NBA or any external sports data
-- Payments, court booking, chat
-- A native iOS/Android app (the mobile web app is enough)
-- More than 2 teams playing at once (a waiting list is in scope; 3 courts are not)
-
-## Risks and open questions
-- Do self-assigned starting ratings make sense, or should everyone start equal? (to be settled in spec v2)
-- How fast should ratings move after one game? (K-factor, to be tuned)
-- Players who must, or must not, be on the same team — expected to come up after the first real use.
+- NBA or other external sports data
+- A native iOS/Android app (a mobile web app, installable as a PWA, is enough)
+- More than one game on one court at the same time (a waiting list is in scope)
+- Sports other than basketball in this version (the data model allows them later)
