@@ -1,0 +1,9 @@
+dist
+coverage
+node_modules
+package-lock.json
+playwright-report
+test-results
+# Docs are written by hand and reviewed as prose; Prettier reflowing them would bury real changes in diffs.
+docs
+*.md
