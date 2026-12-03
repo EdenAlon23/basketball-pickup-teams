@@ -5,6 +5,13 @@ Newest first. Each entry: date, what happened, the rule now in force (and where 
 
 ---
 
+## 2026-12-03: A green workflow is not yet a gate
+- **What happened:** CI went green on the first push, but nothing stops a merge while it is red or still running:
+  GitHub only enforces that with branch protection, which is a manual settings change (roadmap stage 18), and a gate that has
+  never been seen red is unproven (stage 6).
+- **Rule:** a gate counts only when (1) it has been seen failing on a real break and (2) `main` is protected so a red check blocks the merge.
+  Until both are done, the agent checks the run's step results itself before merging (`docs/agent-log.md`, stage 2).
+
 ## 2026-12-01: "Newest version" is not always installable
 - **What happened:** the newest TypeScript (7.0) is outside the peer range of typescript-eslint (<6.1), so a straight
   "latest everything" install would have produced a lint gate that runs on an unsupported compiler.

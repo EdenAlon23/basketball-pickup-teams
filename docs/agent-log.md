@@ -4,6 +4,25 @@ One entry per agent run. Write it right after the run, not later.
 
 ---
 
+## 2026-12-03: Stage 2, CI gate (scheduled agent run)
+- **Spec:** v1 (draft; not implemented in this stage)
+- **Prompt:** [`docs/prompts/stage-2.md`](prompts/stage-2.md)
+- **Asked the agent:** a GitHub Actions workflow running typecheck, lint and tests on every push and PR.
+- **Plan:** one workflow `.github/workflows/ci.yml`, one job; Node from `.nvmrc`, `npm ci`, then Typecheck, Lint and Unit tests as
+  separate named steps; `permissions: contents: read`, no secrets, concurrency cancels superseded runs, 10-minute timeout; CI badge in the README.
+- **Result:** branch `stage-2-ci-gate`. The workflow ran on GitHub on the branch push and every step passed
+  (run 47172381440: checkout, setup-node, install, typecheck, lint, unit tests 3/3). No application code or tests changed; no new dependencies.
+- **Gates:** locally `npm ci`, `typecheck`, `lint`, `test` (3/3) and `format:check` exit 0; in CI the same three gates green on push and on the PR.
+  That the gate turns red on a real failure is not proven here; that is stage 6 (gate proof), on purpose.
+- **What I learned about the requirements:** the framing's DoD item 10 lists six gates (typecheck, lint, unit, E2E, coverage, dependency
+  and secret scanning) but the roadmap spreads them over stages 2, 17 and 25, so until stage 25 "gates" means three of the six.
+  Open question for Eden: should `format:check` and `build` also be CI gates? They pass today but are not named in any stage, so they were left out.
+  A workflow alone does not block a merge; that needs branch protection (Eden, stage 18).
+- **Commit before run:** `8356ad3`
+- **Run type:** scheduled agent run
+
+---
+
 ## 2026-12-01: Stage 1, scaffold (scheduled agent run)
 - **Spec:** v1 (draft; not implemented in this stage)
 - **Prompt:** [`docs/prompts/stage-1.md`](prompts/stage-1.md)
