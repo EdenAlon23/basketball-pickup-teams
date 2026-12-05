@@ -71,6 +71,23 @@ const PATHS: Record<string, ReactNode> = {
       <path d="M16.5 6.5 18 5l1 1-1.5 1.5M5 6l1-1 1.5 1.5L6.5 7.5" stroke="currentColor" strokeWidth="1.4" />
     </>
   ),
+  analytics: (
+    <>
+      <path d="M5 18.5V10.5h2.2v8H5Zm5.9 0V6.5h2.2v12h-2.2Zm5.9 0v-5.5H19v5.5h-2.2Z" fill="currentColor" />
+    </>
+  ),
+  badge: (
+    <>
+      <circle cx="12" cy="9" r="3.25" fill="none" stroke="currentColor" strokeWidth="1.75" />
+      <path
+        d="M8.2 20.2 12 17.6l3.8 2.6-1.1-4.3 3.1-2.55h-3.9L12 6.8l-1.9 3.15H6.2L9.3 15.9 8.2 20.2Z"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.4"
+        strokeLinejoin="round"
+      />
+    </>
+  ),
 };
 
 export function Icon({ name, label }: IconProps) {

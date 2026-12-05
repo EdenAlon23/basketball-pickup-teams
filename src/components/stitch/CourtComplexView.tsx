@@ -195,59 +195,61 @@ export function CourtComplexView() {
       ) : null}
       {error ? <p className="st-banner st-banner--error">{error}</p> : null}
 
-      <div className="st-court-grid">
-        {courts.map((court) => (
-          <button
-            key={court.id}
-            type="button"
-            className={`st-court-card${zoomedId === court.id ? ' is-zoomed' : ''}`}
-            onClick={() => {
-              setZoomedId((id) => (id === court.id ? null : court.id));
-            }}
-            aria-expanded={zoomedId === court.id}
-          >
-            <h3>{court.name}</h3>
-            <span className="mode">{court.mode}</span>
-            <div className="st-mini-court" aria-hidden="true">
-              <span className="ball-dot" />
-            </div>
-            <div className="st-court-foot">
-              <span className="st-occ">
-                {court.booked}/{court.capacity}
-              </span>
-              <Icon name="zoom_in" />
-            </div>
-          </button>
-        ))}
-      </div>
+      <div className={`st-complex-layout${zoomed ? ' has-zoom' : ''}`}>
+        <div className="st-court-grid">
+          {courts.map((court) => (
+            <button
+              key={court.id}
+              type="button"
+              className={`st-court-card${zoomedId === court.id ? ' is-zoomed' : ''}`}
+              onClick={() => {
+                setZoomedId((id) => (id === court.id ? null : court.id));
+              }}
+              aria-expanded={zoomedId === court.id}
+            >
+              <h3>{court.name}</h3>
+              <span className="mode">{court.mode}</span>
+              <div className="st-mini-court" aria-hidden="true">
+                <span className="ball-dot" />
+              </div>
+              <div className="st-court-foot">
+                <span className="st-occ">
+                  {court.booked}/{court.capacity}
+                </span>
+                <Icon name="zoom_in" />
+              </div>
+            </button>
+          ))}
+        </div>
 
-      {zoomed ? (
-        <section className="st-zoom-panel" aria-label={`${zoomed.name} players`}>
-          <div className="st-section-head">
-            <h3>{zoomed.name}</h3>
-            {isStaff || usingDemo ? (
-              <button type="button" className="st-pill st-pill--ghost" onClick={() => void removeCourt(zoomed)}>
-                Remove
-              </button>
-            ) : null}
-          </div>
-          {zoomed.players.length === 0 ? (
-            <p className="st-lead">No booked players on this court yet.</p>
-          ) : (
-            <ul className="st-player-list">
-              {zoomed.players.map((p) => (
-                <li key={p.id} className="st-player-row">
-                  <span className="st-avatar">{p.position}</span>
-                  <div className="st-player-main">
-                    <strong>{p.name}</strong>
-                    <span>OVR {p.ovr}</span>
-                  </div>
-                </li>
-              ))}
-            </ul>
-          )}
-        </section>
-      ) : null}
+        {zoomed ? (
+          <section className="st-zoom-panel" aria-label={`${zoomed.name} players`}>
+            <div className="st-section-head">
+              <h3>{zoomed.name}</h3>
+              {isStaff || usingDemo ? (
+                <button type="button" className="st-pill st-pill--ghost" onClick={() => void removeCourt(zoomed)}>
+                  Remove
+                </button>
+              ) : null}
+            </div>
+            {zoomed.players.length === 0 ? (
+              <p className="st-lead">No booked players on this court yet.</p>
+            ) : (
+              <ul className="st-player-list">
+                {zoomed.players.map((p) => (
+                  <li key={p.id} className="st-player-row">
+                    <span className="st-avatar">{p.position}</span>
+                    <div className="st-player-main">
+                      <strong>{p.name}</strong>
+                      <span>OVR {p.ovr}</span>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </section>
+        ) : null}
+      </div>
 
       {sheetOpen ? (
         <div className="st-sheet" role="dialog" aria-modal="true" aria-labelledby="add-court-title">

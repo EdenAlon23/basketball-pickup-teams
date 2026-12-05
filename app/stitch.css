@@ -19,9 +19,12 @@
   --st-radius: 14px;
   --st-radius-sm: 10px;
   --st-shell: 26.5rem;
+  --st-shell-desktop: 72rem;
+  --st-rail-w: 14.5rem;
   --st-header-h: 3.5rem;
   --st-nav-h: 4.25rem;
   --st-tap: 44px;
+  --st-desktop: 1024px;
   --font-display: var(--font-albert), 'Albert Sans', sans-serif;
   --font-body: var(--font-commissioner), Commissioner, sans-serif;
   --font-mono: var(--font-source-code), 'Source Code Pro', monospace;
@@ -71,6 +74,18 @@ textarea {
   display: flex;
   flex-direction: column;
   position: relative;
+}
+
+.st-shell-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  min-height: 100dvh;
+}
+
+.st-side-rail {
+  display: none;
 }
 
 .st-shell--auth {
@@ -1200,14 +1215,273 @@ textarea {
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .st-ball,
-  .st-mini-court .ball-dot,
-  .st-court-card,
-  .st-zoom-panel,
+/* Desktop mode — full viewport shell with side rail (≥1024px) */
+@media (min-width: 1024px) {
+  .st-shell {
+    width: min(100% - 2.5rem, var(--st-shell-desktop));
+    max-width: var(--st-shell-desktop);
+    margin: 0 auto;
+    min-height: 100dvh;
+    flex-direction: row;
+    align-items: stretch;
+    gap: 0;
+    border-left: 1px solid color-mix(in srgb, var(--st-line) 55%, transparent);
+    border-right: 1px solid color-mix(in srgb, var(--st-line) 55%, transparent);
+    background: color-mix(in srgb, var(--st-bg) 92%, #000);
+    box-shadow: 0 0 0 1px color-mix(in srgb, var(--st-cyan) 6%, transparent);
+  }
+
+  .st-shell--auth {
+    max-width: 28rem;
+    flex-direction: column;
+    border: 0;
+    box-shadow: none;
+    background: transparent;
+  }
+
+  .st-side-rail {
+    display: flex;
+    flex-direction: column;
+    width: var(--st-rail-w);
+    flex-shrink: 0;
+    padding: 1.15rem 0.85rem 1.25rem;
+    border-right: 1px solid var(--st-line);
+    background: linear-gradient(180deg, rgba(0, 229, 255, 0.05), transparent 28%), var(--st-surface);
+    position: sticky;
+    top: 0;
+    align-self: flex-start;
+    height: 100dvh;
+  }
+
+  .st-side-rail-brand {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    padding: 0.35rem 0.55rem 1.15rem;
+    border-bottom: 1px solid var(--st-line);
+    margin-bottom: 0.85rem;
+  }
+
+  .st-side-rail-brand strong {
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    line-height: 1.2;
+  }
+
+  .st-side-rail-brand span {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--st-cyan-soft);
+  }
+
+  .st-side-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    flex: 1;
+  }
+
+  .st-side-nav-link {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    min-height: var(--st-tap);
+    padding: 0.55rem 0.75rem;
+    border-radius: var(--st-radius-sm);
+    text-decoration: none;
+    color: var(--st-muted);
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    border: 1px solid transparent;
+    transition:
+      background 160ms ease,
+      color 160ms ease,
+      border-color 160ms ease;
+  }
+
+  .st-side-nav-link:hover {
+    color: var(--st-ink);
+    background: var(--st-surface-2);
+    border-color: var(--st-line);
+  }
+
+  .st-side-nav-link[aria-current='page'] {
+    color: var(--st-cyan);
+    background: var(--st-cyan-dim);
+    border-color: color-mix(in srgb, var(--st-cyan) 35%, var(--st-line));
+  }
+
+  .st-side-nav-link .st-icon {
+    flex-shrink: 0;
+  }
+
+  .st-side-rail-foot {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    padding-top: 0.85rem;
+    margin-top: auto;
+    border-top: 1px solid var(--st-line);
+  }
+
+  .st-shell-body {
+    flex: 1;
+    min-height: 100dvh;
+  }
+
+  .st-header .st-brand-mark {
+    /* Brand lives in the rail on desktop; keep header actions uncluttered */
+    display: none;
+  }
+
+  .st-header {
+    padding: 0.85rem 1.5rem;
+  }
+
+  .st-bottom-nav {
+    display: none;
+  }
+
+  .st-main {
+    padding: 1rem 1.5rem 2rem;
+  }
+
+  .st-main--flush {
+    padding-top: 0.5rem;
+  }
+
+  .st-title {
+    font-size: clamp(2rem, 3vw, 2.65rem);
+  }
+
+  .st-lead {
+    max-width: 38rem;
+    font-size: 1.05rem;
+  }
+
+  .st-hero-card {
+    min-height: 16rem;
+    margin: 1rem 0 1.25rem;
+  }
+
+  .st-hero-meta {
+    padding: 1.15rem 1.25rem;
+  }
+
+  .st-home-desktop {
+    display: grid;
+    grid-template-columns: 1.35fr 1fr;
+    gap: 1.25rem 1.5rem;
+    align-items: start;
+  }
+
+  .st-home-desktop .st-hero-card {
+    grid-column: 1 / -1;
+    min-height: 18rem;
+  }
+
+  .st-home-desktop .st-tile-grid {
+    margin: 0;
+  }
+
+  .st-home-desktop .st-section {
+    margin: 0;
+  }
+
+  .st-tile-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+
+  .st-tile {
+    min-height: 8rem;
+    padding: 1.25rem;
+  }
+
+  .st-court-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .st-court-card {
+    min-height: 11rem;
+  }
+
+  .st-complex-layout.has-zoom {
+    display: grid;
+    grid-template-columns: 1fr minmax(16rem, 22rem);
+    gap: 1.25rem;
+    align-items: start;
+  }
+
+  .st-complex-layout.has-zoom .st-court-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .st-complex-layout .st-zoom-panel {
+    margin-top: 0;
+    position: sticky;
+    top: calc(var(--st-header-h) + 0.75rem);
+  }
+
+  .st-complex-layout .st-player-list {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .st-rental-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.85rem;
+  }
+
+  .st-player-list,
+  .st-stat-list,
+  .st-ops-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+
+  .st-team-board {
+    gap: 1.15rem;
+  }
+
+  .st-avg-grid {
+    gap: 0.75rem;
+  }
+
+  .st-avg {
+    padding: 0.9rem 0.55rem;
+  }
+
+  .st-avg strong {
+    font-size: 1.25rem;
+  }
+
+  .st-sticky-cta {
+    bottom: 1rem;
+  }
+
+  .st-sheet {
+    align-items: center;
+  }
+
   .st-sheet-panel {
-    animation: none !important;
-    transition: none !important;
+    width: min(100% - 2rem, 28rem);
+    border-radius: var(--st-radius);
+    border-bottom: 1px solid var(--st-line);
+  }
+
+  .app {
+    max-width: var(--st-shell-desktop);
+    padding: 1.75rem 1.75rem 3rem;
   }
 }
 
