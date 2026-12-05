@@ -1,9 +1,12 @@
 dist
+.next
+out
 coverage
 node_modules
 package-lock.json
 playwright-report
 test-results
+drizzle/meta
 # Docs are written by hand and reviewed as prose; Prettier reflowing them would bury real changes in diffs.
 docs
 *.md
