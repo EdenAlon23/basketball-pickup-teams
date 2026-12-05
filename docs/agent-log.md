@@ -4,6 +4,19 @@ One entry per agent run. Write it right after the run, not later.
 
 ---
 
+## 2026-12-05: Stage 4, hybrid MVP stack scaffold
+- **Spec:** framing v2 + spec v2 (scaffold only; no booking UI)
+- **Prompt:** [`docs/prompts/stage-4-stack-scaffold.md`](prompts/stage-4-stack-scaffold.md)
+- **Asked the agent:** migrate toward Next.js on Vercel, Neon + Drizzle SQL migrations, Clerk staff/customer roles; open PR; do not merge; no Stripe / full booking UI.
+- **Plan:** replace Vite with Next App Router; `profiles` migration linking `clerk_user_id` → role; Clerk provider/middleware/sign-in routes; update CLAUDE/README/`.env.example`; CI placeholders for Clerk/Neon; atomic Conventional Commits on `stage-4-stack-scaffold`.
+- **Result:** branch `stage-4-stack-scaffold`. Next.js app builds; Drizzle schema + `drizzle/0000_profiles_clerk_roles.sql`; Clerk wiring with env placeholders; docs and CI updated. Booking UI and integrations deferred.
+- **Gates:** `typecheck`, `lint`, `test`, and `build` expected green locally and in CI (CI supplies placeholder Clerk/Neon env).
+- **What I learned about the requirements:** course roadmap stage 4 was reverse-interview; hybrid MVP plan pulled stack scaffold forward — recorded as roadmap item 4 with reverse-interview as 4b. Authoritative roles live in Neon `profiles`, not only Clerk metadata.
+- **Commit before run:** `91bd0d0`
+- **Run type:** Project coordinator assignment (BPT-5 stack scaffold)
+
+---
+
 ## 2026-12-05: Stage 3, hybrid product framing (docs pivot)
 - **Spec:** framing v2 + spec v2 (draft); spec v1 retained as balance domain core
 - **Prompt:** [`docs/prompts/stage-3-hybrid-framing.md`](prompts/stage-3-hybrid-framing.md)

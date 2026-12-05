@@ -4,7 +4,7 @@
 
 Facility operations for basketball courts (groups, individuals, calendar, availability/conflicts) plus pickup teams: balanced splits, leaderboard, and NBA-app-style per-game personal stats — from your phone.
 
-**Stack (locked):** Vercel (site + API), Neon Postgres (SQL migrations; Drizzle or Prisma), Clerk (staff vs customer), Vitest, fast-check, Playwright. Integrations: Google Calendar, weather, Maps/Places, Twilio SMS, Resend or SendGrid. No Stripe. Render Pro optional later only.
+**Stack (locked):** Next.js on Vercel (site + API), Neon Postgres (Drizzle SQL migrations), Clerk (staff vs customer), Vitest, fast-check, Playwright. Integrations: Google Calendar, weather, Maps/Places, Twilio SMS, Resend or SendGrid. No Stripe. Render Pro optional later only.
 
 Individual project for the Agentic Software Engineering course (HIT).
 
@@ -15,8 +15,21 @@ Individual project for the Agentic Software Engineering course (HIT).
 - Roadmap: [`docs/roadmap.md`](docs/roadmap.md)
 
 ## Status
-Spiral turn 1: hybrid framing v2 + spec v2 drafted (stage 3); scaffold + CI in place (stages 1–2); domain logic and Neon/Clerk not started.
+Spiral turn 1: hybrid framing v2 + spec v2 drafted (stage 3); **Next.js + Neon/Drizzle + Clerk stack scaffold** in progress (stage 4); CI gate in place; facility booking UI and domain logic not started.
 
 ## Develop
-Node 22. `npm install`, then `npm run dev` · `npm test` · `npm run typecheck` · `npm run lint` · `npm run build`.
-Copy `.env.example` to `.env.local` for local secrets (never commit it). Env names will track Clerk/Neon/Vercel as those stages land.
+Node 22. `npm install`, then:
+
+- `npm run dev` — Next.js app (`http://localhost:3000`)
+- `npm test` · `npm run typecheck` · `npm run lint` · `npm run build`
+- `npm run db:generate` / `npm run db:migrate` — Drizzle SQL migrations against Neon
+
+Copy [`.env.example`](.env.example) to `.env.local` and fill:
+
+| Variable | Where to get it | Required for |
+|---|---|---|
+| `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY` | Clerk Dashboard → API keys | `dev` / `build` / signed-in UI |
+| `CLERK_SECRET_KEY` | Clerk Dashboard → API keys | middleware / server auth |
+| `DATABASE_URL` | Neon Console → connection string | migrations and DB-backed routes |
+
+Never commit `.env.local`. Set the same names in the Vercel project env for deploy.

@@ -11,11 +11,12 @@ for product; **`spec-v1.md`** still governs the pure balanced-split domain), the
 Framing v1 (`docs/framing.md`) is historical only.
 
 ## Stack (and why)
-- **Frontend + API:** Vercel (target Next.js App Router with Route Handlers). Why: one deploy for the site and
-  privileged server writes; course-friendly. The repo may still contain a Vite scaffold until the migration stage.
-- **Database:** Neon Postgres; schema only through versioned SQL migrations; **Drizzle or Prisma** (default planning
-  assumption: Drizzle). Why: reviewable, reproducible schema; serverless Postgres.
-- **Auth:** Clerk with **staff** vs **customer** roles. Why: dedicated user management; ops screens stay staff-only.
+- **Frontend + API:** Next.js App Router on Vercel (Route Handlers for privileged writes). Why: one deploy for
+  the site and server-authoritative mutations; course-friendly.
+- **Database:** Neon Postgres; schema only through versioned SQL migrations under `drizzle/` via **Drizzle**.
+  Why: reviewable, reproducible schema; serverless Postgres.
+- **Auth:** Clerk with **staff** vs **customer** roles (authoritative role on `profiles.role`, linked by
+  `clerk_user_id`). Why: dedicated user management; ops screens stay staff-only.
 - **Domain API writes:** server routes on Vercel for split teams, record result, ratings, calendar mutations.
   Why: ratings and court assignments must be server-authoritative; the client must not edit its own rating.
 - **Integrations (no Stripe/payments):** Google Calendar, weather, Google Maps/Places, Twilio SMS, Resend or SendGrid email.
@@ -25,19 +26,22 @@ Framing v1 (`docs/framing.md`) is historical only.
 
 ## Structure
 ```
+app/            Next.js App Router pages and layouts
 src/domain/     pure logic (balance, rating, conflict checks). No I/O. Shared with server routes.
+src/db/         Drizzle schema + lazy Neon client
+src/lib/        auth/role helpers and small shared utilities
 src/services/   API clients and integration wrappers
 src/components/ reusable UI
-src/screens/    pages (or app/ routes after Next migration)
 src/models/     TypeScript types matching the database and API
-drizzle/ or prisma/  SQL migrations (one concern each) — chosen in the DB stage
+drizzle/        SQL migrations (one concern each) + Drizzle journal
+middleware.ts   Clerk session gate (public marketing/auth routes)
 tests/          mirrors src/; e2e/ for Playwright
 docs/           framing (versioned), specs (one file per version), prompts, reviews, decisions, agent log, lessons learned
 ```
 Directories with their own rules have a short `CLAUDE.md` of their own; read it before editing there.
 
 ## Commands
-`npm run dev` · `npm test` · `npm run typecheck` · `npm run lint` · `npm run e2e`
+`npm run dev` · `npm test` · `npm run typecheck` · `npm run lint` · `npm run build` · `npm run db:generate` · `npm run db:migrate` · `npm run e2e`
 
 ## Code-quality expectations
 1. Implement only what the current spec says. If the spec is silent or contradictory, stop and say so. Why: guessing hides gaps the spiral should surface.
@@ -48,6 +52,7 @@ Directories with their own rules have a short `CLAUDE.md` of their own; read it 
 6. No secrets in the repo: keys only in environment variables and ignored `.env` files. Why: the repo is public.
 7. New dependencies need a one-line reason in the PR. Why: every dependency is attack surface and maintenance.
 8. No payments/Stripe unless a new framing/spec version explicitly unlocks them.
+9. Schema changes only through SQL migrations in `drizzle/`. Why: Neon history must stay reviewable.
 
 ## How to work on a task
 1. Read the task prompt (it gives intent, spec, context, tools and permissions, limits).

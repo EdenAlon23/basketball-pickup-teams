@@ -5,6 +5,10 @@ Newest first. Each entry: date, what happened, the rule now in force (and where 
 
 ---
 
+## 2026-12-05: Scaffold CI needs fake Clerk/Neon env
+- **What happened:** After wiring `@clerk/nextjs` middleware and `ClerkProvider`, `next build` / typecheck expect `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY` and `CLERK_SECRET_KEY` even when no live Clerk project exists yet.
+- **Rule:** CI and local “compile-only” paths use documented placeholder env values (never real secrets); real keys stay in `.env.local` / Vercel / GitHub secrets (`.github/workflows/ci.yml`, `.env.example`).
+
 ## 2026-12-05: Locked product can invert framing “out of scope”
 - **What happened:** framing v1 listed court booking/renting and live in-game stats as out of scope, and the stack was Supabase + Netlify/Vercel free tier. Eden’s locked preferences require a **hybrid** facility-ops core (courts, calendar, availability/conflicts) plus pickup leaderboard and NBA-app-style personal stats, on **Vercel + Neon + Clerk**, with named external APIs and no Stripe.
 - **Rule:** when product intent locks differently from an older framing, add a **new framing/spec version** and point CLAUDE/roadmap at it; never silently rewrite v1 into the new truth. Treat old “out of scope” as historical until a new version supersedes it (`docs/framing-v2.md`, `docs/spec/spec-v2.md`, `CLAUDE.md`).
