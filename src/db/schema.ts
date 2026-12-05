@@ -17,6 +17,9 @@ export const profiles = pgTable(
     role: userRoleEnum('role').notNull().default('customer'),
     displayName: text('display_name'),
     rating: integer('rating').notNull().default(5),
+    /** E.164 phone for Twilio SMS opt-in notifications. */
+    phoneE164: text('phone_e164'),
+    smsOptIn: boolean('sms_opt_in').notNull().default(false),
     createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
     updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
   },
@@ -27,8 +30,14 @@ export const profiles = pgTable(
 export const courts = pgTable('courts', {
   id: uuid('id').defaultRandom().primaryKey(),
   name: text('name').notNull(),
-  /** Free-form location notes (map/Places wiring is a later stage). */
+  /** Free-form location notes (address fragment, building, etc.). */
   locationNotes: text('location_notes'),
+  /** Outdoor courts get weather advisories on the calendar (spec-v2 §2.4). */
+  isOutdoor: boolean('is_outdoor').notNull().default(false),
+  /** Google Place ID for Maps/Places embed and deep links. */
+  placeId: text('place_id'),
+  latitude: text('latitude'),
+  longitude: text('longitude'),
   active: boolean('active').notNull().default(true),
   createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
   updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
@@ -78,6 +87,8 @@ export const reservations = pgTable(
     status: reservationStatusEnum('status').notNull().default('active'),
     title: text('title'),
     createdByProfileId: uuid('created_by_profile_id').references(() => profiles.id),
+    /** Google Calendar event id when synced (spec-v2 §2.4). */
+    googleCalendarEventId: text('google_calendar_event_id'),
     createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
     updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
   },

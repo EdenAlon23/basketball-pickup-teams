@@ -4,6 +4,19 @@ One entry per agent run. Write it right after the run, not later.
 
 ---
 
+## 2026-12-05: Stage 9, external integrations (no Stripe)
+- **Spec:** framing v2 + spec v2 §2.4 (Google Calendar, weather, Maps/Places, Twilio SMS); Resend already on main
+- **Prompt:** [`docs/prompts/stage-9-external-integrations.md`](prompts/stage-9-external-integrations.md)
+- **Asked the agent:** working stubs/adapters + env placeholders; real paths when keys present; domain helpers + tests; Clerk-gated APIs; minimal calendar/facility UI hooks; branch `stage-9-external-integrations`; open PR without merging; no Stripe.
+- **Plan:** tests-first pure advisory/maps/calendar/SMS helpers; fetch-based services (Open-Meteo default); migration for outdoor/maps/calendar/SMS fields; weather + calendar-sync + SMS + me PATCH routes; calendar UI banners/actions; document secrets.
+- **Result:** branch `stage-9-external-integrations`. Open-Meteo/OpenWeather weather advisory on outdoor courts; Google Calendar sync on booking; Maps open/embed on facility courts; Twilio confirmation/reminder path with SMS opt-in. No new npm dependencies (HTTP via `fetch`).
+- **Gates:** local `typecheck`, `lint`, `test`, `format:check`, `build` expected green; CI placeholders unchanged (integration secrets not required for unit gates).
+- **What I learned about the requirements:** spec leaves weather provider brand open — chose Open-Meteo as zero-key default. Calendar “connected accounts” interpreted as facility OAuth refresh token in env for MVP (not per-user Clerk OAuth yet).
+- **Commit before run:** `6b8a33d`
+- **Run type:** Project coordinator assignment (BPT-10 external integrations)
+
+---
+
 ## 2026-12-05: Stage 8, FAQ assistant bot
 - **Spec:** framing v2 + spec v2 §2.4 (assistant FAQ + email to `edenalon05@gmail.com`); no LLM
 - **Prompt:** [`docs/prompts/stage-8-faq-assistant.md`](prompts/stage-8-faq-assistant.md)

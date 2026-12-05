@@ -15,7 +15,7 @@ Individual project for the Agentic Software Engineering course (HIT).
 - Roadmap: [`docs/roadmap.md`](docs/roadmap.md)
 
 ## Status
-Spiral turn 1: hybrid framing v2 + spec v2; Next.js + Neon/Drizzle + Clerk + facility calendar on `main`; FAQ assistant (`/assistant`, Resend escalation) on `stage-8-faq-assistant`.
+Spiral turn 1: hybrid framing v2 + spec v2; Next.js + Neon/Drizzle + Clerk + facility calendar, stats/leaderboard, and FAQ assistant on `main`; external integrations (Calendar / weather / Maps / Twilio) on `stage-9-external-integrations`.
 
 ## Develop
 Node 22. `npm install`, then:
@@ -34,5 +34,11 @@ Copy [`.env.example`](.env.example) to `.env.local` and fill:
 | `RESEND_API_KEY` | Resend → API keys | FAQ assistant email (`POST /api/assistant/ask`) |
 | `RESEND_FROM_EMAIL` | Resend verified sender | same |
 | `ASSISTANT_INBOX_EMAIL` | defaults to `edenalon05@gmail.com` | escalation inbox override |
+| `FACILITY_LAT` / `FACILITY_LNG` | facility coordinates | `GET /api/weather` (Open-Meteo default) |
+| `WEATHER_PROVIDER` / `OPENWEATHER_API_KEY` | `open-meteo` (default) or OpenWeather | optional OpenWeather path |
+| `GOOGLE_CALENDAR_CLIENT_ID` / `_SECRET` / `_REFRESH_TOKEN` | Google Cloud OAuth + Calendar API | `POST /api/reservations/:id/calendar-sync` |
+| `GOOGLE_CALENDAR_ID` | defaults to `primary` | calendar write target |
+| `NEXT_PUBLIC_GOOGLE_MAPS_API_KEY` | Google Maps Embed API key | court map iframe embed (open links work without it) |
+| `TWILIO_ACCOUNT_SID` / `TWILIO_AUTH_TOKEN` / `TWILIO_FROM_NUMBER` | Twilio console | `POST /api/reservations/:id/sms` |
 
-Never commit `.env.local`. Set the same names in the Vercel project env for deploy. FAQ search works without Resend; sending “Ask more” needs the Resend secrets above.
+Never commit `.env.local`. Set the same names in the Vercel project env for deploy. Booking UI works without integration secrets; sync/SMS/weather routes return **503** with `NOT_CONFIGURED` until the matching env vars are set.

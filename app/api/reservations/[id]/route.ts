@@ -4,6 +4,7 @@ import { reservations } from '@/db/schema';
 import { jsonError, requireProfile } from '@/lib/auth';
 import { canCancelReservation } from '@/lib/reservationAccess';
 import { toReservationDto } from '@/models/reservation';
+import { deleteGoogleCalendarEvent, readGoogleCalendarConfig } from '@/services/googleCalendar';
 
 type RouteContext = { params: Promise<{ id: string }> };
 
@@ -29,6 +30,10 @@ export async function DELETE(_request: Request, context: RouteContext) {
     const isCreator = existing.createdByProfileId === profile.id;
     if (!canCancelReservation(profile.role, { isCreator })) {
       return Response.json({ error: 'Not allowed to cancel this reservation' }, { status: 403 });
+    }
+
+    if (existing.googleCalendarEventId && readGoogleCalendarConfig()) {
+      await deleteGoogleCalendarEvent(existing.googleCalendarEventId);
     }
 
     const [updated] = await db

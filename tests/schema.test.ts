@@ -29,9 +29,13 @@ describe('profiles schema stub', () => {
 });
 
 describe('facility calendar schema', () => {
-  it('defines courts with name and active flag', () => {
+  it('defines courts with name, active flag, and integration location fields', () => {
     expect(courts.name.name).toBe('name');
     expect(courts.active.name).toBe('active');
+    expect(courts.isOutdoor.name).toBe('is_outdoor');
+    expect(courts.placeId.name).toBe('place_id');
+    expect(courts.latitude.name).toBe('latitude');
+    expect(courts.longitude.name).toBe('longitude');
   });
 
   it('defines groups and individuals party tables', () => {
@@ -40,15 +44,23 @@ describe('facility calendar schema', () => {
     expect(individuals.profileId.name).toBe('profile_id');
   });
 
-  it('defines reservations with court, party, range, and status columns', () => {
+  it('defines reservations with court, party, range, status, and calendar sync columns', () => {
     expect(reservations.courtId.name).toBe('court_id');
     expect(reservations.partyType.name).toBe('party_type');
     expect(reservations.startsAt.name).toBe('starts_at');
     expect(reservations.endsAt.name).toBe('ends_at');
     expect(reservations.status.name).toBe('status');
+    expect(reservations.googleCalendarEventId.name).toBe('google_calendar_event_id');
     expect(reservationPartyTypeEnum.enumValues).toEqual(['group', 'individual']);
     expect(reservationSessionTypeEnum.enumValues).toEqual(['facility', 'pickup']);
     expect(reservationStatusEnum.enumValues).toEqual(['active', 'cancelled']);
+  });
+});
+
+describe('integrations schema hooks', () => {
+  it('stores SMS opt-in fields on profiles', () => {
+    expect(profiles.phoneE164.name).toBe('phone_e164');
+    expect(profiles.smsOptIn.name).toBe('sms_opt_in');
   });
 });
 

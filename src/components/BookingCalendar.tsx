@@ -2,11 +2,21 @@
 
 import { useRouter } from 'next/navigation';
 import { useCallback, useEffect, useMemo, useState } from 'react';
+import { CourtLocation } from '@/components/CourtLocation';
+
+type MapsLinks = {
+  openUrl: string;
+  embedUrl: string | null;
+  query: string;
+};
 
 type Court = {
   id: string;
   name: string;
   active: boolean;
+  isOutdoor: boolean;
+  locationNotes: string | null;
+  maps: MapsLinks | null;
 };
 
 type Group = {
@@ -25,11 +35,19 @@ type Reservation = {
   sessionType: 'facility' | 'pickup';
   status: 'active' | 'cancelled';
   title: string | null;
+  googleCalendarEventId: string | null;
 };
 
 type MeResponse = {
   role: 'staff' | 'customer';
   displayName: string | null;
+  phoneE164: string | null;
+  smsOptIn: boolean;
+};
+
+type WeatherAdvisory = {
+  level: 'none' | 'caution' | 'severe';
+  message: string;
 };
 
 function todayUtcDay(): string {
@@ -71,10 +89,17 @@ export function BookingCalendar() {
   const [groups, setGroups] = useState<Group[]>([]);
   const [reservations, setReservations] = useState<Reservation[]>([]);
   const [role, setRole] = useState<'staff' | 'customer' | null>(null);
+  const [smsOptIn, setSmsOptIn] = useState(false);
+  const [phoneE164, setPhoneE164] = useState('');
   const [error, setError] = useState<string | null>(null);
+  const [info, setInfo] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [courtName, setCourtName] = useState('');
+  const [courtOutdoor, setCourtOutdoor] = useState(false);
+  const [courtNotes, setCourtNotes] = useState('');
   const [groupName, setGroupName] = useState('');
+  const [weather, setWeather] = useState<WeatherAdvisory | null>(null);
+  const [weatherNote, setWeatherNote] = useState<string | null>(null);
 
   const [formCourtId, setFormCourtId] = useState('');
   const [formStart, setFormStart] = useState('18:00');
@@ -92,6 +117,45 @@ export function BookingCalendar() {
     return map;
   }, [courts]);
 
+  const outdoorCourts = useMemo(() => courts.filter((c) => c.isOutdoor && c.active), [courts]);
+
+  const loadWeather = useCallback(
+    async (courtList: Court[]) => {
+      const outdoor = courtList.find((c) => c.isOutdoor && c.active);
+      if (!outdoor) {
+        setWeather(null);
+        setWeatherNote(null);
+        return;
+      }
+      try {
+        const response = await fetch(
+          `/api/weather?day=${encodeURIComponent(day)}&courtId=${encodeURIComponent(outdoor.id)}`,
+        );
+        const data: unknown = await response.json();
+        if (response.status === 503) {
+          setWeather(null);
+          setWeatherNote('Weather advisory unavailable (set FACILITY_LAT / FACILITY_LNG).');
+          return;
+        }
+        if (!response.ok) {
+          setWeather(null);
+          setWeatherNote(errorMessageFromBody(data, response.status));
+          return;
+        }
+        const advisory =
+          typeof data === 'object' && data !== null && 'advisory' in data
+            ? (Reflect.get(data, 'advisory') as WeatherAdvisory)
+            : null;
+        setWeather(advisory);
+        setWeatherNote(null);
+      } catch (err) {
+        setWeather(null);
+        setWeatherNote(err instanceof Error ? err.message : 'Weather fetch failed');
+      }
+    },
+    [day],
+  );
+
   const load = useCallback(async () => {
     setError(null);
     const [me, courtsRes, groupsRes, reservationsRes] = await Promise.all([
@@ -103,6 +167,8 @@ export function BookingCalendar() {
       ),
     ]);
     setRole(me.role);
+    setSmsOptIn(me.smsOptIn);
+    setPhoneE164(me.phoneE164 ?? '');
     setCourts(courtsRes.courts);
     setGroups(groupsRes.groups);
     setReservations(reservationsRes.reservations);
@@ -111,10 +177,10 @@ export function BookingCalendar() {
     if (me.role === 'customer') {
       setFormPartyType('individual');
     }
-  }, [day]);
+    await loadWeather(courtsRes.courts);
+  }, [day, loadWeather]);
 
   useEffect(() => {
-    // Defer so the effect only subscribes/schedules; state updates land in the async turn.
     const handle = window.setTimeout(() => {
       void load().catch((err: unknown) => {
         setError(err instanceof Error ? err.message : 'Failed to load calendar');
@@ -131,15 +197,25 @@ export function BookingCalendar() {
     event.preventDefault();
     setBusy(true);
     setError(null);
+    setInfo(null);
     try {
+      const payload: Record<string, unknown> = {
+        name: courtName,
+        isOutdoor: courtOutdoor,
+      };
+      if (courtNotes.trim()) {
+        payload.locationNotes = courtNotes.trim();
+      }
       await readJson(
         await fetch('/api/courts', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ name: courtName }),
+          body: JSON.stringify(payload),
         }),
       );
       setCourtName('');
+      setCourtNotes('');
+      setCourtOutdoor(false);
       await load();
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Could not create court');
@@ -169,10 +245,35 @@ export function BookingCalendar() {
     }
   }
 
+  async function onSaveSmsPrefs(event: { preventDefault(): void }) {
+    event.preventDefault();
+    setBusy(true);
+    setError(null);
+    setInfo(null);
+    try {
+      await readJson(
+        await fetch('/api/me', {
+          method: 'PATCH',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            phoneE164: phoneE164.trim() || null,
+            smsOptIn,
+          }),
+        }),
+      );
+      setInfo('SMS preferences saved.');
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Could not save SMS preferences');
+    } finally {
+      setBusy(false);
+    }
+  }
+
   async function onCreateReservation(event: { preventDefault(): void }) {
     event.preventDefault();
     setBusy(true);
     setError(null);
+    setInfo(null);
     try {
       const startsAt = new Date(`${day}T${formStart}:00.000Z`).toISOString();
       const endsAt = new Date(`${day}T${formEnd}:00.000Z`).toISOString();
@@ -190,7 +291,7 @@ export function BookingCalendar() {
         payload.groupId = formGroupId;
       }
 
-      await readJson(
+      const created = await readJson<{ reservation: Reservation }>(
         await fetch('/api/reservations', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
@@ -198,6 +299,28 @@ export function BookingCalendar() {
         }),
       );
       setFormTitle('');
+
+      // Best-effort calendar sync + confirmation SMS when secrets exist.
+      const syncRes = await fetch(`/api/reservations/${created.reservation.id}/calendar-sync`, {
+        method: 'POST',
+      });
+      if (syncRes.ok) {
+        setInfo('Booking created and synced to Google Calendar.');
+      } else if (syncRes.status === 503) {
+        setInfo('Booking created. Google Calendar not configured (optional).');
+      }
+
+      if (smsOptIn && phoneE164.trim()) {
+        const smsRes = await fetch(`/api/reservations/${created.reservation.id}/sms`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ kind: 'confirmation' }),
+        });
+        if (smsRes.ok) {
+          setInfo((prev) => `${prev ?? 'Booking created.'} SMS confirmation sent.`);
+        }
+      }
+
       await load();
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Could not create booking');
@@ -214,6 +337,41 @@ export function BookingCalendar() {
       await load();
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Could not cancel booking');
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function onSyncCalendar(id: string) {
+    setBusy(true);
+    setError(null);
+    setInfo(null);
+    try {
+      await readJson(await fetch(`/api/reservations/${id}/calendar-sync`, { method: 'POST' }));
+      setInfo('Synced to Google Calendar.');
+      await load();
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Calendar sync failed');
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function onSendSms(id: string, kind: 'confirmation' | 'reminder') {
+    setBusy(true);
+    setError(null);
+    setInfo(null);
+    try {
+      await readJson(
+        await fetch(`/api/reservations/${id}/sms`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ kind }),
+        }),
+      );
+      setInfo(`SMS ${kind} sent.`);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'SMS send failed');
     } finally {
       setBusy(false);
     }
@@ -237,11 +395,52 @@ export function BookingCalendar() {
         />
       </label>
 
+      {weather && weather.level !== 'none' ? (
+        <p className={`banner ${weather.level === 'severe' ? 'error' : 'caution'}`} role="status">
+          {weather.message}
+        </p>
+      ) : null}
+      {weatherNote ? (
+        <p className="banner muted-banner" role="status">
+          {weatherNote}
+        </p>
+      ) : null}
+      {outdoorCourts.length === 0 && !weatherNote ? (
+        <p className="banner muted-banner" role="status">
+          No outdoor courts yet — weather advisories appear when an outdoor court is configured.
+        </p>
+      ) : null}
+
       {error ? (
         <p className="banner error" role="alert">
           {error}
         </p>
       ) : null}
+      {info ? (
+        <p className="banner success" role="status">
+          {info}
+        </p>
+      ) : null}
+
+      <section className="panel" aria-labelledby="facility-map-heading">
+        <h2 id="facility-map-heading">Facility courts</h2>
+        {courts.length === 0 ? (
+          <p className="muted">No courts yet.</p>
+        ) : (
+          <ul className="court-location-list">
+            {courts.map((court) => (
+              <li key={court.id}>
+                <CourtLocation
+                  name={court.name}
+                  locationNotes={court.locationNotes}
+                  isOutdoor={court.isOutdoor}
+                  maps={court.maps}
+                />
+              </li>
+            ))}
+          </ul>
+        )}
+      </section>
 
       <section className="panel" aria-labelledby="bookings-heading">
         <h2 id="bookings-heading">Bookings</h2>
@@ -260,6 +459,7 @@ export function BookingCalendar() {
                     · {courtNameById.get(row.courtId) ?? 'Court'} · {row.partyType}
                     {row.sessionType === 'pickup' ? ' · pickup' : ''}
                     {row.title ? ` · ${row.title}` : ''}
+                    {row.googleCalendarEventId ? ' · on calendar' : ''}
                   </span>
                 </div>
                 <div className="booking-actions">
@@ -296,6 +496,26 @@ export function BookingCalendar() {
                     className="ghost"
                     disabled={busy}
                     onClick={() => {
+                      void onSyncCalendar(row.id);
+                    }}
+                  >
+                    Sync calendar
+                  </button>
+                  <button
+                    type="button"
+                    className="ghost"
+                    disabled={busy}
+                    onClick={() => {
+                      void onSendSms(row.id, 'reminder');
+                    }}
+                  >
+                    SMS reminder
+                  </button>
+                  <button
+                    type="button"
+                    className="ghost"
+                    disabled={busy}
+                    onClick={() => {
                       void onCancel(row.id);
                     }}
                   >
@@ -324,6 +544,7 @@ export function BookingCalendar() {
               {courts.map((court) => (
                 <option key={court.id} value={court.id}>
                   {court.name}
+                  {court.isOutdoor ? ' (outdoor)' : ''}
                 </option>
               ))}
             </select>
@@ -422,6 +643,36 @@ export function BookingCalendar() {
         </form>
       </section>
 
+      <section className="panel" aria-labelledby="sms-prefs-heading">
+        <h2 id="sms-prefs-heading">SMS notifications</h2>
+        <form className="stack-form" onSubmit={(event) => void onSaveSmsPrefs(event)}>
+          <label className="field">
+            <span>Phone (E.164)</span>
+            <input
+              type="tel"
+              value={phoneE164}
+              onChange={(event) => {
+                setPhoneE164(event.target.value);
+              }}
+              placeholder="+15551234567"
+            />
+          </label>
+          <label className="field checkbox-field">
+            <input
+              type="checkbox"
+              checked={smsOptIn}
+              onChange={(event) => {
+                setSmsOptIn(event.target.checked);
+              }}
+            />
+            <span>Opt in to booking confirmation / reminder SMS</span>
+          </label>
+          <button type="submit" disabled={busy}>
+            Save SMS prefs
+          </button>
+        </form>
+      </section>
+
       {role === 'staff' ? (
         <section className="panel" aria-labelledby="staff-setup-heading">
           <h2 id="staff-setup-heading">Staff setup</h2>
@@ -437,6 +688,27 @@ export function BookingCalendar() {
                 }}
                 placeholder="Court A"
               />
+            </label>
+            <label className="field">
+              <span>Location notes (Maps query)</span>
+              <input
+                type="text"
+                value={courtNotes}
+                onChange={(event) => {
+                  setCourtNotes(event.target.value);
+                }}
+                placeholder="North park, Tel Aviv"
+              />
+            </label>
+            <label className="field checkbox-field">
+              <input
+                type="checkbox"
+                checked={courtOutdoor}
+                onChange={(event) => {
+                  setCourtOutdoor(event.target.checked);
+                }}
+              />
+              <span>Outdoor (weather advisory)</span>
             </label>
             <button type="submit" disabled={busy}>
               Add court

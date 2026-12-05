@@ -12,6 +12,7 @@ export type ReservationDto = {
   status: ReservationStatus;
   title: string | null;
   createdByProfileId: string | null;
+  googleCalendarEventId: string | null;
 };
 
 export function toReservationDto(row: Reservation): ReservationDto {
@@ -27,5 +28,6 @@ export function toReservationDto(row: Reservation): ReservationDto {
     status: row.status,
     title: row.title,
     createdByProfileId: row.createdByProfileId,
+    googleCalendarEventId: row.googleCalendarEventId,
   };
 }
