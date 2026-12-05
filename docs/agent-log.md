@@ -4,6 +4,19 @@ One entry per agent run. Write it right after the run, not later.
 
 ---
 
+## 2026-12-05: Stage 3, hybrid product framing (docs pivot)
+- **Spec:** framing v2 + spec v2 (draft); spec v1 retained as balance domain core
+- **Prompt:** [`docs/prompts/stage-3-hybrid-framing.md`](prompts/stage-3-hybrid-framing.md)
+- **Asked the agent:** rewrite in-repo docs for Eden’s locked hybrid product (facility ops + pickup teams/stats) and locked stack (Vercel, Neon, Clerk; listed integrations; FAQ assistant; no Stripe); open a PR; write a short Project-store summary.
+- **Plan:** versioned framing/spec (do not replace v1 as sole truth); update CLAUDE.md + roadmap; supersession banner on framing v1; README alignment; assumptions listed in PR; no application code.
+- **Result:** branch `stage-3-hybrid-framing`. Added `docs/framing-v2.md`, `docs/spec/spec-v2.md`, prompt; updated `CLAUDE.md`, `docs/roadmap.md`, `docs/framing.md` (banner), `README.md`, agent-log, lessons-learned. No runtime/code changes.
+- **Gates:** docs-only; existing CI (typecheck/lint/unit) unchanged and still expected green.
+- **What I learned about the requirements:** framing v1 explicitly outscoped court booking and live/personal stats; the locked hybrid product brings reservations/availability and post-game box scores back in, and replaces Supabase/Netlify-or-Vercel free-tier framing with Neon + Clerk + Vercel API routes. Spec v1 balance algorithm stays. Course bar (DB + external APIs + working site) is now explicit in framing-v2 DoD and the roadmap integration stage.
+- **Commit before run:** `97dbb5f`
+- **Run type:** Project coordinator assignment (hybrid pivot)
+
+---
+
 ## 2026-12-03: Stage 2, CI gate (scheduled agent run)
 - **Spec:** v1 (draft; not implemented in this stage)
 - **Prompt:** [`docs/prompts/stage-2.md`](prompts/stage-2.md)

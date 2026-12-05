@@ -5,6 +5,10 @@ Newest first. Each entry: date, what happened, the rule now in force (and where 
 
 ---
 
+## 2026-12-05: Locked product can invert framing “out of scope”
+- **What happened:** framing v1 listed court booking/renting and live in-game stats as out of scope, and the stack was Supabase + Netlify/Vercel free tier. Eden’s locked preferences require a **hybrid** facility-ops core (courts, calendar, availability/conflicts) plus pickup leaderboard and NBA-app-style personal stats, on **Vercel + Neon + Clerk**, with named external APIs and no Stripe.
+- **Rule:** when product intent locks differently from an older framing, add a **new framing/spec version** and point CLAUDE/roadmap at it; never silently rewrite v1 into the new truth. Treat old “out of scope” as historical until a new version supersedes it (`docs/framing-v2.md`, `docs/spec/spec-v2.md`, `CLAUDE.md`).
+
 ## 2026-12-03: A green workflow is not yet a gate
 - **What happened:** CI went green on the first push, but nothing stops a merge while it is red or still running:
   GitHub only enforces that with branch protection, which is a manual settings change (roadmap stage 18), and a gate that has
