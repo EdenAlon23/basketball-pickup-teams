@@ -1,7 +1,7 @@
-import Link from 'next/link';
 import { auth } from '@clerk/nextjs/server';
 import { redirect } from 'next/navigation';
 import { GameDetailView } from '@/components/GameDetailView';
+import { SiteHeader } from '@/components/SiteHeader';
 
 type PageProps = { params: Promise<{ id: string }> };
 
@@ -15,11 +15,7 @@ export default async function GamePage({ params }: PageProps) {
 
   return (
     <main className="app">
-      <nav className="app-nav" aria-label="Primary">
-        <Link href="/">Home</Link>
-        <Link href="/leaderboard">Leaderboard</Link>
-        <Link href="/calendar">Calendar</Link>
-      </nav>
+      <SiteHeader current="games" />
       <GameDetailView gameId={id} />
     </main>
   );

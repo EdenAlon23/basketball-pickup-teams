@@ -96,7 +96,8 @@ export function LeaderboardView() {
 
   return (
     <div className="stats-shell">
-      <header className="calendar-header">
+      <header className="calendar-header page-header">
+        <p className="eyebrow">Pickup standings</p>
         <h1>Leaderboard</h1>
         <p>Ratings and career box scores — facility-wide or by group.</p>
         {myRating !== null ? <p className="muted">Your rating: {myRating}</p> : null}
@@ -109,23 +110,25 @@ export function LeaderboardView() {
       ) : null}
 
       <section className="panel" aria-label="Leaderboard scope">
-        <label className="field">
-          <span>Scope</span>
-          <select
-            value={groupId}
-            onChange={(event) => {
-              setGroupId(event.target.value);
-            }}
-            disabled={busy}
-          >
-            <option value="">Facility</option>
-            {groups.map((group) => (
-              <option key={group.id} value={group.id}>
-                {group.name}
-              </option>
-            ))}
-          </select>
-        </label>
+        <div className="interact-surface">
+          <label className="field">
+            <span>Scope</span>
+            <select
+              value={groupId}
+              onChange={(event) => {
+                setGroupId(event.target.value);
+              }}
+              disabled={busy}
+            >
+              <option value="">Facility</option>
+              {groups.map((group) => (
+                <option key={group.id} value={group.id}>
+                  {group.name}
+                </option>
+              ))}
+            </select>
+          </label>
+        </div>
       </section>
 
       <section className="panel" aria-label="Standings">

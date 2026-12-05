@@ -162,7 +162,7 @@ export function GameDetailView({ gameId }: { gameId: string }) {
 
   return (
     <div className="stats-shell">
-      <header className="calendar-header">
+      <header className="calendar-header page-header">
         <p className="eyebrow">Box score</p>
         <h1>{game ? formatPlayedAt(game.playedAt) : 'Game'}</h1>
         <p>{game ? winnerLabel(game.winner) : 'Loading…'}</p>
@@ -189,7 +189,7 @@ export function GameDetailView({ gameId }: { gameId: string }) {
             optional.
           </p>
           <form
-            className="stack-form"
+            className="stack-form interact-surface"
             onSubmit={(event) => {
               void submitResult(event);
             }}

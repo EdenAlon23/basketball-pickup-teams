@@ -379,7 +379,8 @@ export function BookingCalendar() {
 
   return (
     <div className="calendar">
-      <header className="calendar-header">
+      <header className="calendar-header page-header">
+        <p className="eyebrow">Facility ops</p>
         <h1>Court calendar</h1>
         <p>Bookings for one UTC day. Overlaps on the same court are rejected.</p>
       </header>
@@ -530,7 +531,7 @@ export function BookingCalendar() {
 
       <section className="panel" aria-labelledby="create-booking-heading">
         <h2 id="create-booking-heading">Create booking</h2>
-        <form className="stack-form" onSubmit={(event) => void onCreateReservation(event)}>
+        <form className="stack-form interact-surface" onSubmit={(event) => void onCreateReservation(event)}>
           <label className="field">
             <span>Court</span>
             <select
@@ -645,7 +646,7 @@ export function BookingCalendar() {
 
       <section className="panel" aria-labelledby="sms-prefs-heading">
         <h2 id="sms-prefs-heading">SMS notifications</h2>
-        <form className="stack-form" onSubmit={(event) => void onSaveSmsPrefs(event)}>
+        <form className="stack-form interact-surface" onSubmit={(event) => void onSaveSmsPrefs(event)}>
           <label className="field">
             <span>Phone (E.164)</span>
             <input

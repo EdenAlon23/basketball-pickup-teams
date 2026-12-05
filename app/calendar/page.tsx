@@ -1,7 +1,7 @@
-import Link from 'next/link';
 import { auth } from '@clerk/nextjs/server';
 import { redirect } from 'next/navigation';
 import { BookingCalendar } from '@/components/BookingCalendar';
+import { SiteHeader } from '@/components/SiteHeader';
 import { isE2eAuthBypass } from '@/lib/e2eAuth';
 
 export default async function CalendarPage() {
@@ -14,10 +14,7 @@ export default async function CalendarPage() {
 
   return (
     <main className="app">
-      <nav className="app-nav" aria-label="Primary">
-        <Link href="/">Home</Link>
-        <Link href="/leaderboard">Leaderboard</Link>
-      </nav>
+      <SiteHeader current="calendar" />
       <BookingCalendar />
     </main>
   );

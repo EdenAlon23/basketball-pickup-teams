@@ -74,7 +74,8 @@ export function FaqAssistant() {
 
   return (
     <div className="assistant">
-      <header className="calendar-header">
+      <header className="calendar-header page-header">
+        <p className="eyebrow">Help</p>
         <h1>FAQ assistant</h1>
         <p>
           Answers come from a curated facility and pickup FAQ. If you need more, email edenalon05@gmail.com from the
@@ -82,7 +83,7 @@ export function FaqAssistant() {
         </p>
       </header>
 
-      <form className="stack-form panel" onSubmit={onSearch} aria-label="Search FAQ">
+      <form className="stack-form interact-surface" onSubmit={onSearch} aria-label="Search FAQ">
         <label className="field">
           <span>Ask a question</span>
           <input
@@ -146,7 +147,7 @@ export function FaqAssistant() {
           </p>
         ) : (
           <form
-            className="stack-form"
+            className="stack-form interact-surface"
             onSubmit={(event) => {
               void onAsk(event);
             }}
