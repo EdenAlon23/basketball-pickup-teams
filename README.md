@@ -68,9 +68,10 @@ npm run e2e
 
 `vercel.json` pins Next.js install/build commands. Framework detection is Next.js App Router.
 
-1. **Neon** — Create a project → copy the pooled connection string → set `DATABASE_URL` in Vercel (Production + Preview). Locally: `npm run db:migrate`, then optionally `npm run db:seed` (or paste [`scripts/seed-demo.sql`](scripts/seed-demo.sql) in the Neon SQL Editor).
-2. **Clerk** — Create an application → add `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY` and `CLERK_SECRET_KEY` to Vercel. In Clerk → Domains / Paths, allow your Vercel URL and set sign-in/up to `/sign-in` and `/sign-up` (already in `.env.example`).
-3. **Vercel** — Import the GitHub repo → Framework Preset **Next.js** → env vars from the table above (minimum: Clerk + `DATABASE_URL`) → Deploy from `main`. Optional integrations (Resend, Maps, Twilio, Calendar, weather coords) can be added later; the app degrades with 503/`NOT_CONFIGURED` until set.
-4. **Post-deploy** — Confirm `/` loads, sign-in works, `/calendar` and `/leaderboard` require a session, `/assistant` is public. Seed only demo/preview databases, not a shared production DB with real users unless intentional.
+1. **Vercel** — Project `basketball-pickup-teams` is linked to this GitHub repo (`main`). Open it in the Vercel dashboard for the team that owns the deploy.
+2. **Neon (via Vercel Storage / Marketplace)** — Because the Neon org is Vercel-managed, create the database from the Vercel project **Storage** tab (or Integrations → Neon → connect to this project). Confirm `DATABASE_URL` (pooled) is set for Production + Preview. Then locally: `npm run db:migrate`, optionally `npm run db:seed` (or paste [`scripts/seed-demo.sql`](scripts/seed-demo.sql) in the Neon SQL Editor). Do not create a standalone Neon project expecting MCP `create_project` to attach it.
+3. **Clerk** — Create an application → add `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY` and `CLERK_SECRET_KEY` to Vercel (Production + Preview). In Clerk → Domains / Paths, allow your Vercel URL and set sign-in/up to `/sign-in` and `/sign-up` (already in `.env.example`). Authoritative staff/customer role lives in Neon `profiles.role` (default `customer`); promote staff with SQL after first sign-in.
+4. **Env** — Minimum live deploy: Clerk keys + `DATABASE_URL`. Optional integrations (Resend, Maps, Twilio, Calendar, `FACILITY_LAT`/`FACILITY_LNG`) can be added later; those routes return **503** / `NOT_CONFIGURED` until set. Never set `E2E_AUTH_BYPASS` on Vercel.
+5. **Post-deploy** — Redeploy Production after secrets land. Confirm `/` loads, sign-in works, `/calendar` and `/leaderboard` require a session, `/assistant` is public. Seed only demo/preview databases, not a shared production DB with real users unless intentional.
 
 No paid add-ons are required for the course MVP (Vercel/Neon/Clerk free tiers + Open-Meteo).
