@@ -13,6 +13,7 @@ export default async function CalendarPage() {
     <main className="app">
       <nav className="app-nav" aria-label="Primary">
         <Link href="/">Home</Link>
+        <Link href="/leaderboard">Leaderboard</Link>
       </nav>
       <BookingCalendar />
     </main>
