@@ -4,6 +4,19 @@ One entry per agent run. Write it right after the run, not later.
 
 ---
 
+## 2026-12-05: Stage 13, UI/UX and visual design
+- **Spec:** framing v2 + mobile DoD (375px, tap ≥44px); design rules from Project assignment
+- **Prompt:** [`docs/prompts/stage-13-ui-ux.md`](prompts/stage-13-ui-ux.md)
+- **Asked the agent:** cohesive mobile-first design system — tokens, typography, full-bleed landing, shared nav, polish calendar/leaderboard/assistant/auth/games; preserve Clerk/routes/API/E2E; branch `stage-13-ui-ux`; open PR ready for review; no functionality changes.
+- **Plan:** CSS variables + Syne/Figtree; hero landing with SVG court atmosphere + 3 motions; `SiteHeader` chrome; interact-surface forms; prompt + agent-log.
+- **Result:** branch `stage-13-ui-ux`. Design tokens and atmospheric product shell; brand-first landing; shared header on app pages; auth shells restyled. No new npm dependencies (`next/font` only).
+- **Gates:** local `typecheck`, `lint`, `test`, `format:check`, `build` (with bypass), `e2e` expected green.
+- **What I learned about the requirements:** hero brand must remain the `h1` “Pickup Teams” so smoke E2E and HomeShell unit tests stay green while still reading as a brand-first composition.
+- **Commit before run:** (main at assignment start)
+- **Run type:** Project coordinator assignment (UI/UX redesign)
+
+---
+
 ## 2026-12-05: Stage 10, polish and deploy readiness
 - **Spec:** framing v2 + spec v2 §2.5 (375px E2E, CI, deploy); hybrid MVP plan polish-deploy todo
 - **Prompt:** [`docs/prompts/stage-10-polish-deploy.md`](prompts/stage-10-polish-deploy.md)
