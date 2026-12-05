@@ -4,6 +4,19 @@ One entry per agent run. Write it right after the run, not later.
 
 ---
 
+## 2026-12-05: Stage 7, stats and leaderboard
+- **Spec:** framing v2 + spec v2 (leaderboard + post-game personal box scores); rating scale from spec v1
+- **Prompt:** [`docs/prompts/stage-7-stats-leaderboard.md`](prompts/stage-7-stats-leaderboard.md)
+- **Asked the agent:** games/box-score/rating schema + migrations, Clerk-gated APIs to record stats and read history/leaderboard, mobile UI, pure domain + tests, wire to pickup reservations; branch `stage-7-stats-leaderboard`; open PR without merging; no Stripe/FAQ/integrations.
+- **Plan:** domain `boxScore` / `rating` / `leaderboard` + access helpers first; Drizzle `0002_games_stats_leaderboard`; APIs under `/api/games`, `/api/leaderboard`, `/api/me/history`; `/leaderboard` + `/games/[id]` UI; calendar “Box score” for pickup sessions; prompt + agent-log.
+- **Result:** branch `stage-7-stats-leaderboard`. Pending→final game flow with zero-sum rating history; NBA-style box score and standings screens. Attendance/team_assignments still deferred.
+- **Gates:** local `typecheck`, `lint`, `test`, `format:check`, `build` expected green; CI on the PR.
+- **What I learned about the requirements:** spec v2 is silent on rating step size and starting rating (used ±1 and default 5); silent on transactionality for Neon HTTP (sequential writes); organizer privilege modeled as reservation creator until a later stage.
+- **Commit before run:** `5f4c61e`
+- **Run type:** Project coordinator assignment (BPT-8 stats and leaderboard)
+
+---
+
 ## 2026-12-05: Stage 6, facility calendar core
 - **Spec:** framing v2 + spec v2 (facility ops vertical slice); conflict rules domain-pure
 - **Prompt:** [`docs/prompts/stage-6-facility-calendar.md`](prompts/stage-6-facility-calendar.md)
