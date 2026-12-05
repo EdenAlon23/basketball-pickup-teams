@@ -40,6 +40,13 @@ describe('Home shell', () => {
   it('exposes primary bottom navigation', () => {
     const html = renderToStaticMarkup(<HomeShell />);
     expect(html).toContain('aria-label="Primary"');
+    expect(html).toContain('class="st-bottom-nav"');
     expect(html).toContain('href="/pickup"');
+  });
+
+  it('includes a desktop side rail for wide layouts', () => {
+    const html = renderToStaticMarkup(<HomeShell />);
+    expect(html).toContain('class="st-side-rail"');
+    expect(html).toContain('aria-label="Desktop primary"');
   });
 });

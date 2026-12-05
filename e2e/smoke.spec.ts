@@ -187,3 +187,38 @@ test.describe('Hybrid MVP smoke @ 375px', () => {
     await expect(page.getByLabel('Rating 7')).toBeVisible();
   });
 });
+
+test.describe('Desktop shell @ 1280px', () => {
+  test.use({
+    viewport: { width: 1280, height: 800 },
+    isMobile: false,
+    hasTouch: false,
+  });
+
+  test('home uses side rail and hides bottom nav', async ({ page }) => {
+    await page.goto('/');
+    await expect(page.getByRole('heading', { name: 'Pickup Teams', level: 1 })).toBeVisible();
+
+    const sideRail = page.locator('.st-side-rail');
+    await expect(sideRail).toBeVisible();
+    await expect(sideRail.getByRole('navigation', { name: 'Primary' })).toBeVisible();
+    await expect(sideRail.getByRole('link', { name: 'Complex' })).toBeVisible();
+    await expect(sideRail.getByRole('link', { name: 'Pickup' })).toBeVisible();
+
+    await expect(page.locator('.st-bottom-nav')).toBeHidden();
+    await expect(page.getByRole('link', { name: 'Court Complex' })).toBeVisible();
+  });
+
+  test('complex and rentals expand on wide viewport', async ({ page }) => {
+    await mockFacilityApis(page);
+    await page.goto('/complex');
+    await expect(page.getByRole('heading', { name: 'Court Complex', level: 1 })).toBeVisible();
+    await expect(page.locator('.st-side-rail')).toBeVisible();
+    await expect(page.locator('.st-court-grid')).toBeVisible();
+
+    await page.goto('/rentals');
+    await expect(page.getByRole('heading', { name: 'Rental Log', level: 1 })).toBeVisible();
+    await expect(page.locator('.st-rental-list')).toBeVisible();
+    await expect(page.locator('.st-bottom-nav')).toBeHidden();
+  });
+});

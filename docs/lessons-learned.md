@@ -5,6 +5,10 @@ Newest first. Each entry: date, what happened, the rule now in force (and where 
 
 ---
 
+## 2026-12-05: Phone-width shell leaves empty desktop gutters
+- **What happened:** Stage-14 Stitch shipped a centered `--st-shell: 26.5rem` column with a fixed bottom nav. On wide monitors that reads as a phone floating in empty side bars, even though the visual language was correct.
+- **Rule:** keep the mobile shell below 1024px; at desktop breakpoints widen the shell (~72rem), move primary nav to a sticky side rail, and expand grids (courts/tiles/rentals) in the same token system — do not invent a second brand surface (`app/stitch.css`, `src/components/stitch/AppShell.tsx`).
+
 ## 2026-12-05: Stitch “Staff Mode” is a role chrome, not a second auth system
 - **What happened:** Google Stitch mockups show Player vs Facility Staff on sign-in and a Staff Mode control on rentals. Implementing those as fake passwords or alternate auth would fight Clerk + Neon `profiles.role`.
 - **Rule:** keep real Clerk SignIn/SignUp; treat Player/Staff UI as intent chrome and gate staff screens with `/api/me` + `requireStaffProfile`; use local/demo state only for facility toggles and invites when APIs are thin (`src/components/stitch/*`).

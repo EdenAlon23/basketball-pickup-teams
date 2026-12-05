@@ -4,6 +4,19 @@ One entry per agent run. Write it right after the run, not later.
 
 ---
 
+## 2026-12-05: Stage 15, desktop layout mode
+- **Spec:** framing v2 + Stitch brief; responsive shell upgrade (not a new product spec version)
+- **Prompt:** [`docs/prompts/stage-15-desktop-layout.md`](prompts/stage-15-desktop-layout.md)
+- **Asked the agent:** ship desktop mode (≥1024px) that uses the full viewport; keep mobile Stitch bottom-nav shell; expand Complex/home/rentals/pickup/stats; Playwright desktop coverage; branch + ready PR with merge-commit preference.
+- **Plan:** CSS `@media (min-width: 1024px)` widen shell + left side rail; hide bottom nav on desktop; home two-column below hero; complex zoom beside grid; rental/player grids; e2e @ 1280px.
+- **Result:** branch `cursor/stage-15-desktop-layout-7ff2`. Side rail primary nav + wider Stitch content; mobile unchanged. No new dependencies.
+- **Gates:** local `typecheck`, `lint`, `test`, `format:check`, `build` (bypass), `e2e` expected green.
+- **What I learned about the requirements:** desktop empty gutters came from a hard `--st-shell: 26.5rem` phone column centered on all widths — responsive upgrade of the same shell beats a second product surface.
+- **Commit before run:** `85e86c0` (main after PR #13)
+- **Run type:** Project coordinator assignment (BPT-14 Desktop layout mode / Pickup Teams UI design)
+
+---
+
 ## 2026-12-05: Stage 14, Google Stitch UI
 - **Spec:** framing v2 + Stitch implementation brief (Project store); visual system not a new product spec version
 - **Prompt:** [`docs/prompts/stage-14-stitch-ui.md`](prompts/stage-14-stitch-ui.md)
