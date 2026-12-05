@@ -5,6 +5,10 @@ Newest first. Each entry: date, what happened, the rule now in force (and where 
 
 ---
 
+## 2026-12-05: Integration adapters should degrade without secrets
+- **What happened:** Spec v2 requires Google Calendar, weather, Maps, and Twilio, but CI and most local runs have none of those keys. Hard-failing the calendar UI would break the facility slice.
+- **Rule:** every integration service returns a typed `NOT_CONFIGURED` (API → 503) when env is incomplete; Open-Meteo is preferred for weather because it needs only facility lat/lng; UI shows a muted advisory note instead of blocking bookings (`.env.example`, `src/services/*`, calendar banners).
+
 ## 2026-12-05: Integer ratings + clamps break exact zero-sum
 - **What happened:** Spec v2 asks for zero-sum rating updates on a 1–10 integer scale. Equal team sizes preserve the sum when every player is away from the edges, but clamping at 1 or 10 makes the applied deltas non-zero-sum.
 - **Rule:** document clamp behavior in the domain module and PR; persist append-only `rating_history` of *applied* deltas so audits stay honest even when the theoretical transfer was truncated (`src/domain/rating.ts`).
