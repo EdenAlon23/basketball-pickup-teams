@@ -4,6 +4,19 @@ One entry per agent run. Write it right after the run, not later.
 
 ---
 
+## 2026-12-05: Stage 8, FAQ assistant bot
+- **Spec:** framing v2 + spec v2 §2.4 (assistant FAQ + email to `edenalon05@gmail.com`); no LLM
+- **Prompt:** [`docs/prompts/stage-8-faq-assistant.md`](prompts/stage-8-faq-assistant.md)
+- **Asked the agent:** in-app FAQ assistant UI, curated KB matching, Resend ask/contact API with env placeholders, tests for pure FAQ logic, prompt + agent-log; branch `stage-8-faq-assistant`; open PR without merging; no calendar/stats/other integrations/Stripe.
+- **Plan:** tests-first `matchFaq` + ask validation; Resend service + `POST /api/assistant/ask`; `/assistant` mobile UI + home link; document secrets; atomic Conventional Commits.
+- **Result:** branch `stage-8-faq-assistant`. Pure FAQ matcher over curated facility/pickup entries; Ask-more email via Resend (503 when unset); public `/assistant` page. New dep: `resend` (official SDK for assistant escalation mail).
+- **Gates:** local `typecheck`, `lint`, `test`, `format:check`, `build` expected green; CI placeholders unchanged (Resend not required for unit gates).
+- **What I learned about the requirements:** spec forbids inventing policies — unmatched queries open email escalation instead of hallucinating. Assistant left public (contact-style) because spec §2.4 does not require a Clerk session for FAQ reads or ask-more.
+- **Commit before run:** `5f4c61e`
+- **Run type:** Project coordinator assignment (BPT-9 FAQ assistant bot)
+
+---
+
 ## 2026-12-05: Stage 6, facility calendar core
 - **Spec:** framing v2 + spec v2 (facility ops vertical slice); conflict rules domain-pure
 - **Prompt:** [`docs/prompts/stage-6-facility-calendar.md`](prompts/stage-6-facility-calendar.md)
