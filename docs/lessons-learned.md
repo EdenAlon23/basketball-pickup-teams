@@ -5,6 +5,10 @@ Newest first. Each entry: date, what happened, the rule now in force (and where 
 
 ---
 
+## 2026-12-05: E2E smoke can stub Clerk without inventing paid test seats
+- **What happened:** Calendar and leaderboard pages redirect when `auth()` has no `userId`. CI has only Clerk placeholder keys, so a real Playwright session against Clerk would need a live test instance.
+- **Rule:** for secret-free smoke, allow an explicit `E2E_AUTH_BYPASS` / `NEXT_PUBLIC_E2E_AUTH_BYPASS` (CI/local only) plus Playwright `page.route` mocks for `/api/*`; never set those flags on Vercel; document the local build+e2e commands in the README (`src/lib/e2eAuth.ts`, `e2e/`, `.github/workflows/ci.yml`).
+
 ## 2026-12-05: Integration adapters should degrade without secrets
 - **What happened:** Spec v2 requires Google Calendar, weather, Maps, and Twilio, but CI and most local runs have none of those keys. Hard-failing the calendar UI would break the facility slice.
 - **Rule:** every integration service returns a typed `NOT_CONFIGURED` (API → 503) when env is incomplete; Open-Meteo is preferred for weather because it needs only facility lat/lng; UI shows a muted advisory note instead of blocking bookings (`.env.example`, `src/services/*`, calendar banners).
