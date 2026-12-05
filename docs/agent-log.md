@@ -4,6 +4,19 @@ One entry per agent run. Write it right after the run, not later.
 
 ---
 
+## 2026-12-05: Stage 6, facility calendar core
+- **Spec:** framing v2 + spec v2 (facility ops vertical slice); conflict rules domain-pure
+- **Prompt:** [`docs/prompts/stage-6-facility-calendar.md`](prompts/stage-6-facility-calendar.md)
+- **Asked the agent:** courts/groups/individuals/reservations schema + migrations, Clerk role-gated Next API, minimal calendar UI, conflict tests; branch `stage-6-facility-calendar`; open PR without merging; no Stripe/integrations.
+- **Plan:** tests-first conflict domain; access helpers; Drizzle `0001_facility_calendar`; `/api/courts|groups|individuals|reservations|me`; `/calendar` day list + create; prompt + agent-log.
+- **Result:** branch `stage-6-facility-calendar`. Pure `validateReservationSlot` + access tests; schema/migration; staff/customer API gates with 409 conflicts; mobile-first calendar UI. Integrations deferred.
+- **Gates:** local `typecheck`, `lint`, `test` (51), `format:check`, `build` exit 0; CI expected green on the PR.
+- **What I learned about the requirements:** drizzle-kit `generate` without a prior snapshot re-emitted `profiles`/`user_role` in the new SQL — migration file was hand-trimmed to additive-only. Spec silent on interval openness (chose half-open) and on Postgres exclusion constraints (app-layer for this slice).
+- **Commit before run:** `24eb411`
+- **Run type:** Project coordinator assignment (BPT-7 facility calendar core)
+
+---
+
 ## 2026-12-05: Stage 4, hybrid MVP stack scaffold
 - **Spec:** framing v2 + spec v2 (scaffold only; no booking UI)
 - **Prompt:** [`docs/prompts/stage-4-stack-scaffold.md`](prompts/stage-4-stack-scaffold.md)
