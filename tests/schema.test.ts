@@ -1,8 +1,14 @@
 import { describe, expect, it } from 'vitest';
 import {
   courts,
+  games,
+  gameStatusEnum,
+  gameTeamEnum,
+  gameWinnerEnum,
   groups,
   individuals,
+  playerGameStats,
+  ratingHistory,
   reservations,
   reservationPartyTypeEnum,
   reservationSessionTypeEnum,
@@ -43,5 +49,31 @@ describe('facility calendar schema', () => {
     expect(reservationPartyTypeEnum.enumValues).toEqual(['group', 'individual']);
     expect(reservationSessionTypeEnum.enumValues).toEqual(['facility', 'pickup']);
     expect(reservationStatusEnum.enumValues).toEqual(['active', 'cancelled']);
+  });
+});
+
+describe('games stats schema', () => {
+  it('stores current rating on profiles (1–10 scale)', () => {
+    expect(profiles.rating.name).toBe('rating');
+  });
+
+  it('defines games linked to a pickup reservation', () => {
+    expect(games.reservationId.name).toBe('reservation_id');
+    expect(games.groupId.name).toBe('group_id');
+    expect(games.status.name).toBe('status');
+    expect(gameStatusEnum.enumValues).toEqual(['pending', 'final']);
+    expect(gameWinnerEnum.enumValues).toEqual(['team_a', 'team_b', 'draw']);
+  });
+
+  it('defines per-player box scores and append-only rating history', () => {
+    expect(playerGameStats.gameId.name).toBe('game_id');
+    expect(playerGameStats.profileId.name).toBe('profile_id');
+    expect(playerGameStats.points.name).toBe('points');
+    expect(playerGameStats.rebounds.name).toBe('rebounds');
+    expect(playerGameStats.assists.name).toBe('assists');
+    expect(gameTeamEnum.enumValues).toEqual(['team_a', 'team_b']);
+    expect(ratingHistory.ratingBefore.name).toBe('rating_before');
+    expect(ratingHistory.ratingAfter.name).toBe('rating_after');
+    expect(ratingHistory.delta.name).toBe('delta');
   });
 });

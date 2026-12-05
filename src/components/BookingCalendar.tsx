@@ -1,5 +1,6 @@
 'use client';
 
+import { useRouter } from 'next/navigation';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 
 type Court = {
@@ -64,6 +65,7 @@ async function readJson<T>(response: Response): Promise<T> {
 
 /** Mobile-first day list of court bookings plus create form (facility calendar vertical slice). */
 export function BookingCalendar() {
+  const router = useRouter();
   const [day, setDay] = useState(todayUtcDay);
   const [courts, setCourts] = useState<Court[]>([]);
   const [groups, setGroups] = useState<Group[]>([]);
@@ -256,19 +258,50 @@ export function BookingCalendar() {
                   <span className="muted">
                     {' '}
                     · {courtNameById.get(row.courtId) ?? 'Court'} · {row.partyType}
+                    {row.sessionType === 'pickup' ? ' · pickup' : ''}
                     {row.title ? ` · ${row.title}` : ''}
                   </span>
                 </div>
-                <button
-                  type="button"
-                  className="ghost"
-                  disabled={busy}
-                  onClick={() => {
-                    void onCancel(row.id);
-                  }}
-                >
-                  Cancel
-                </button>
+                <div className="booking-actions">
+                  {row.sessionType === 'pickup' ? (
+                    <button
+                      type="button"
+                      className="ghost"
+                      disabled={busy}
+                      onClick={() => {
+                        void (async () => {
+                          setBusy(true);
+                          setError(null);
+                          try {
+                            const data = await readJson<{ game: { id: string } }>(
+                              await fetch('/api/games', {
+                                method: 'POST',
+                                headers: { 'Content-Type': 'application/json' },
+                                body: JSON.stringify({ reservationId: row.id }),
+                              }),
+                            );
+                            router.push(`/games/${data.game.id}`);
+                          } catch (err) {
+                            setError(err instanceof Error ? err.message : 'Could not open game');
+                            setBusy(false);
+                          }
+                        })();
+                      }}
+                    >
+                      Box score
+                    </button>
+                  ) : null}
+                  <button
+                    type="button"
+                    className="ghost"
+                    disabled={busy}
+                    onClick={() => {
+                      void onCancel(row.id);
+                    }}
+                  >
+                    Cancel
+                  </button>
+                </div>
               </li>
             ))}
           </ul>

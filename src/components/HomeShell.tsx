@@ -9,8 +9,8 @@ export function HomeShell() {
     <main className="app">
       <h1>Pickup Teams</h1>
       <p>
-        Facility calendar and pickup teams in one place. Ask the FAQ assistant anytime; booking and stats keep
-        expanding.
+        Facility calendar, balanced pickup splits, leaderboard, and personal box scores in one place. Ask the FAQ
+        assistant anytime.
       </p>
 
       <nav className="app-nav" aria-label="Account">
@@ -23,6 +23,7 @@ export function HomeShell() {
         </Show>
         <Show when="signed-in">
           <Link href="/calendar">Court calendar</Link>
+          <Link href="/leaderboard">Leaderboard</Link>
           <UserButton />
           <Link href="/sign-in">Account</Link>
         </Show>

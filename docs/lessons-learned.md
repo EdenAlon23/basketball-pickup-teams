@@ -5,6 +5,10 @@ Newest first. Each entry: date, what happened, the rule now in force (and where 
 
 ---
 
+## 2026-12-05: Integer ratings + clamps break exact zero-sum
+- **What happened:** Spec v2 asks for zero-sum rating updates on a 1–10 integer scale. Equal team sizes preserve the sum when every player is away from the edges, but clamping at 1 or 10 makes the applied deltas non-zero-sum.
+- **Rule:** document clamp behavior in the domain module and PR; persist append-only `rating_history` of *applied* deltas so audits stay honest even when the theoretical transfer was truncated (`src/domain/rating.ts`).
+
 ## 2026-12-05: Drizzle generate needs a baseline snapshot
 - **What happened:** `drizzle-kit generate` for the facility tables re-emitted `CREATE TYPE user_role` and `CREATE TABLE profiles` inside `0001_*.sql` because `drizzle/meta` had a journal entry for `0000` but no snapshot for kit to diff against.
 - **Rule:** after the first migration, keep Drizzle meta snapshots in sync; when generate is wrong, edit the new SQL to be additive-only before commit (never recreate already-applied objects). Prefer generating against a real prior snapshot when available (`drizzle/`, agent-log stage 6).
