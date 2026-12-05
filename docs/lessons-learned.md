@@ -5,6 +5,10 @@ Newest first. Each entry: date, what happened, the rule now in force (and where 
 
 ---
 
+## 2026-12-05: Stitch “Staff Mode” is a role chrome, not a second auth system
+- **What happened:** Google Stitch mockups show Player vs Facility Staff on sign-in and a Staff Mode control on rentals. Implementing those as fake passwords or alternate auth would fight Clerk + Neon `profiles.role`.
+- **Rule:** keep real Clerk SignIn/SignUp; treat Player/Staff UI as intent chrome and gate staff screens with `/api/me` + `requireStaffProfile`; use local/demo state only for facility toggles and invites when APIs are thin (`src/components/stitch/*`).
+
 ## 2026-12-05: E2E smoke can stub Clerk without inventing paid test seats
 - **What happened:** Calendar and leaderboard pages redirect when `auth()` has no `userId`. CI has only Clerk placeholder keys, so a real Playwright session against Clerk would need a live test instance.
 - **Rule:** for secret-free smoke, allow an explicit `E2E_AUTH_BYPASS` / `NEXT_PUBLIC_E2E_AUTH_BYPASS` (CI/local only) plus Playwright `page.route` mocks for `/api/*`; never set those flags on Vercel; document the local build+e2e commands in the README (`src/lib/e2eAuth.ts`, `e2e/`, `.github/workflows/ci.yml`).

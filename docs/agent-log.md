@@ -4,6 +4,19 @@ One entry per agent run. Write it right after the run, not later.
 
 ---
 
+## 2026-12-05: Stage 14, Google Stitch UI
+- **Spec:** framing v2 + Stitch implementation brief (Project store); visual system not a new product spec version
+- **Prompt:** [`docs/prompts/stage-14-stitch-ui.md`](prompts/stage-14-stitch-ui.md)
+- **Asked the agent:** ship Eden’s Stitch dark cyan/orange UI (fonts, bottom nav, Home/Complex/Rentals/Pickup/Stats/Players/Staff/Clerk chrome); wire Neon/Clerk/APIs with demo fallbacks; branch `stage-14-stitch-ui`; open PR; supersede #12; 375px + ≥44px taps.
+- **Plan:** CSS design tokens + AppShell; interactive Complex/Rentals/Pickup; restyle real Clerk; staff gate via `/api/me`; update HomeShell + e2e smoke; leave legacy calendar/leaderboard/assistant linked.
+- **Result:** branch `stage-14-stitch-ui`. Stitch shell and screens with demo data when APIs thin; court zoom/add/remove; rental filters; 3-stage pickup using `balanceTeams`; Staff Hub staff-gated. No new npm dependencies (Google fonts via `next/font` + Material Symbols CSS import).
+- **Gates:** local `typecheck`, `lint`, `test`, `format:check`, `build` (bypass), `e2e` expected green.
+- **What I learned about the requirements:** Stitch “Staff Mode” / Player–Staff sign-in chrome maps to Neon `profiles.role` + real Clerk — never invent password auth. Prefer a new PR that supersedes stage-13 UI (#12) rather than merging the green/amber design first.
+- **Commit before run:** `d577b5c` (main)
+- **Run type:** Project coordinator assignment (BPT-13 Pickup Teams UI design / Stitch)
+
+---
+
 ## 2026-12-05: Stage 10, polish and deploy readiness
 - **Spec:** framing v2 + spec v2 §2.5 (375px E2E, CI, deploy); hybrid MVP plan polish-deploy todo
 - **Prompt:** [`docs/prompts/stage-10-polish-deploy.md`](prompts/stage-10-polish-deploy.md)
