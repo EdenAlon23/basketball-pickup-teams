@@ -25,4 +25,10 @@ describe('Home shell', () => {
     const html = renderToStaticMarkup(<HomeShell />);
     expect(html).toContain('<main');
   });
+
+  it('links to the FAQ assistant', () => {
+    const html = renderToStaticMarkup(<HomeShell />);
+    expect(html).toContain('href="/assistant"');
+    expect(html).toContain('FAQ assistant');
+  });
 });

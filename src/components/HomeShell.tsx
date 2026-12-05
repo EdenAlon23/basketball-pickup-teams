@@ -9,10 +9,12 @@ export function HomeShell() {
     <main className="app">
       <h1>Pickup Teams</h1>
       <p>
-        Facility calendar and pickup teams in one place. Stack scaffold is up — booking UI and integrations come next.
+        Facility calendar and pickup teams in one place. Ask the FAQ assistant anytime; booking and stats keep
+        expanding.
       </p>
 
       <nav className="app-nav" aria-label="Account">
+        <Link href="/assistant">FAQ assistant</Link>
         <Show when="signed-out">
           <SignInButton mode="modal">
             <button type="button">Sign in</button>
