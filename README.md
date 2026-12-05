@@ -15,14 +15,16 @@ Individual project for the Agentic Software Engineering course (HIT).
 - Roadmap: [`docs/roadmap.md`](docs/roadmap.md)
 
 ## Status
-Spiral turn 1: hybrid framing v2 + spec v2; Next.js + Neon/Drizzle + Clerk + facility calendar, stats/leaderboard, and FAQ assistant on `main`; external integrations (Calendar / weather / Maps / Twilio) on `stage-9-external-integrations`.
+Hybrid MVP slices on `main` through integrations (PR #9). Polish: Playwright smoke at 375px, demo seed, Vercel deploy docs on `stage-10-polish-deploy`.
 
 ## Develop
 Node 22. `npm install`, then:
 
 - `npm run dev` — Next.js app (`http://localhost:3000`)
 - `npm test` · `npm run typecheck` · `npm run lint` · `npm run build`
+- `npm run e2e` — Playwright smoke at 375px (needs a prior `npm run build` with E2E bypass; see below)
 - `npm run db:generate` / `npm run db:migrate` — Drizzle SQL migrations against Neon
+- `npm run db:seed` — demo courts/groups/sample bookings ([`scripts/seed-demo.sql`](scripts/seed-demo.sql))
 
 Copy [`.env.example`](.env.example) to `.env.local` and fill:
 
@@ -42,3 +44,33 @@ Copy [`.env.example`](.env.example) to `.env.local` and fill:
 | `TWILIO_ACCOUNT_SID` / `TWILIO_AUTH_TOKEN` / `TWILIO_FROM_NUMBER` | Twilio console | `POST /api/reservations/:id/sms` |
 
 Never commit `.env.local`. Set the same names in the Vercel project env for deploy. Booking UI works without integration secrets; sync/SMS/weather routes return **503** with `NOT_CONFIGURED` until the matching env vars are set.
+
+### E2E without live Clerk/Neon
+CI and local smoke use:
+
+1. `E2E_AUTH_BYPASS=1` and `NEXT_PUBLIC_E2E_AUTH_BYPASS=1` so `/calendar` and `/leaderboard` render without a Clerk session (and ClerkProvider is skipped).
+2. Playwright route mocks for `/api/*` so Neon is not required.
+3. Placeholder Clerk/Neon env values (same as unit CI).
+
+```bash
+E2E_AUTH_BYPASS=1 NEXT_PUBLIC_E2E_AUTH_BYPASS=1 \
+  NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY=pk_test_Y2ktcGxhY2Vob2xkZXItZm9yLWNpLW9ubHk \
+  CLERK_SECRET_KEY=sk_test_Y2ktcGxhY2Vob2xkZXItZm9yLWNpLW9ubHk \
+  DATABASE_URL=postgresql://ci:ci@127.0.0.1:5432/ci_placeholder \
+  npm run build
+npx playwright install chromium   # first time only
+npm run e2e
+```
+
+**Never** set `E2E_AUTH_BYPASS` / `NEXT_PUBLIC_E2E_AUTH_BYPASS` on Vercel Production or Preview.
+
+## Deploy (Vercel + Neon + Clerk)
+
+`vercel.json` pins Next.js install/build commands. Framework detection is Next.js App Router.
+
+1. **Neon** — Create a project → copy the pooled connection string → set `DATABASE_URL` in Vercel (Production + Preview). Locally: `npm run db:migrate`, then optionally `npm run db:seed` (or paste [`scripts/seed-demo.sql`](scripts/seed-demo.sql) in the Neon SQL Editor).
+2. **Clerk** — Create an application → add `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY` and `CLERK_SECRET_KEY` to Vercel. In Clerk → Domains / Paths, allow your Vercel URL and set sign-in/up to `/sign-in` and `/sign-up` (already in `.env.example`).
+3. **Vercel** — Import the GitHub repo → Framework Preset **Next.js** → env vars from the table above (minimum: Clerk + `DATABASE_URL`) → Deploy from `main`. Optional integrations (Resend, Maps, Twilio, Calendar, weather coords) can be added later; the app degrades with 503/`NOT_CONFIGURED` until set.
+4. **Post-deploy** — Confirm `/` loads, sign-in works, `/calendar` and `/leaderboard` require a session, `/assistant` is public. Seed only demo/preview databases, not a shared production DB with real users unless intentional.
+
+No paid add-ons are required for the course MVP (Vercel/Neon/Clerk free tiers + Open-Meteo).
