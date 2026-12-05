@@ -14,7 +14,10 @@ vi.mock('next/link', () => ({
   default: ({ href, children }: { href: string; children: ReactNode }) => <a href={href}>{children}</a>,
 }));
 
-// Smoke test for the Next.js scaffold shell (roadmap stack scaffold).
+vi.mock('next/navigation', () => ({
+  usePathname: () => '/',
+}));
+
 describe('Home shell', () => {
   it('renders the product name as the page heading', () => {
     const html = renderToStaticMarkup(<HomeShell />);
@@ -26,9 +29,17 @@ describe('Home shell', () => {
     expect(html).toContain('<main');
   });
 
-  it('links to the FAQ assistant', () => {
+  it('links to Court Complex and Rental Log', () => {
     const html = renderToStaticMarkup(<HomeShell />);
-    expect(html).toContain('href="/assistant"');
-    expect(html).toContain('FAQ assistant');
+    expect(html).toContain('href="/complex"');
+    expect(html).toContain('Court Complex');
+    expect(html).toContain('href="/rentals"');
+    expect(html).toContain('Rental Log');
+  });
+
+  it('exposes primary bottom navigation', () => {
+    const html = renderToStaticMarkup(<HomeShell />);
+    expect(html).toContain('aria-label="Primary"');
+    expect(html).toContain('href="/pickup"');
   });
 });

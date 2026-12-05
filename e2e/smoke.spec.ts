@@ -107,16 +107,53 @@ async function mockFacilityApis(page: Page): Promise<void> {
       body: JSON.stringify({ rating: 5, history: [] }),
     });
   });
+
+  await page.route('**/api/individuals**', async (route) => {
+    await route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify({
+        individuals: [{ id: '11111111-1111-4111-8111-111111111401', displayName: 'Alex Guard' }],
+      }),
+    });
+  });
 }
 
 test.describe('Hybrid MVP smoke @ 375px', () => {
-  test('home shows brand and key nav', async ({ page }) => {
+  test('home shows Stitch brand and primary nav', async ({ page }) => {
     await page.goto('/');
     await expect(page.getByRole('heading', { name: 'Pickup Teams', level: 1 })).toBeVisible();
-    await expect(page.getByRole('navigation', { name: 'Account' })).toBeVisible();
-    await expect(page.getByRole('link', { name: 'FAQ assistant' })).toBeVisible();
-    await expect(page.getByRole('link', { name: 'Court calendar' })).toBeVisible();
-    await expect(page.getByRole('link', { name: 'Leaderboard' })).toBeVisible();
+    await expect(page.getByRole('navigation', { name: 'Primary' })).toBeVisible();
+    await expect(page.getByRole('link', { name: 'Court Complex' })).toBeVisible();
+    await expect(page.getByRole('link', { name: 'Rental Log' })).toBeVisible();
+    await expect(
+      page.getByRole('navigation', { name: 'Primary' }).getByRole('link', { name: 'Complex' }),
+    ).toBeVisible();
+    await expect(page.getByRole('navigation', { name: 'Primary' }).getByRole('link', { name: 'Pickup' })).toBeVisible();
+  });
+
+  test('court complex supports zoom and add court sheet', async ({ page }) => {
+    await mockFacilityApis(page);
+    await page.goto('/complex');
+    await expect(page.getByRole('heading', { name: 'Court Complex', level: 1 })).toBeVisible();
+    await page
+      .getByRole('button', { name: /Main Court|Court 1/ })
+      .first()
+      .click();
+    await expect(page.getByRole('button', { name: 'Remove' })).toBeVisible();
+    await page.getByRole('button', { name: 'Add Court' }).click();
+    await expect(page.getByRole('dialog', { name: 'Add Court' })).toBeVisible();
+  });
+
+  test('rental log filters and pickup attendance render', async ({ page }) => {
+    await mockFacilityApis(page);
+    await page.goto('/rentals');
+    await expect(page.getByRole('heading', { name: 'Rental Log', level: 1 })).toBeVisible();
+    await expect(page.getByRole('button', { name: /All/ })).toBeVisible();
+
+    await page.goto('/pickup');
+    await expect(page.getByRole('heading', { name: 'Pickup Game', level: 1 })).toBeVisible();
+    await expect(page.getByRole('button', { name: /Generate Balanced Teams/ })).toBeVisible();
   });
 
   test('assistant FAQ search returns curated answers', async ({ page }) => {
