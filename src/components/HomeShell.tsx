@@ -20,6 +20,7 @@ export function HomeShell() {
           <Link href="/sign-up">Create account</Link>
         </Show>
         <Show when="signed-in">
+          <Link href="/calendar">Court calendar</Link>
           <UserButton />
           <Link href="/sign-in">Account</Link>
         </Show>

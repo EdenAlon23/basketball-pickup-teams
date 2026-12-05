@@ -5,6 +5,10 @@ Newest first. Each entry: date, what happened, the rule now in force (and where 
 
 ---
 
+## 2026-12-05: Drizzle generate needs a baseline snapshot
+- **What happened:** `drizzle-kit generate` for the facility tables re-emitted `CREATE TYPE user_role` and `CREATE TABLE profiles` inside `0001_*.sql` because `drizzle/meta` had a journal entry for `0000` but no snapshot for kit to diff against.
+- **Rule:** after the first migration, keep Drizzle meta snapshots in sync; when generate is wrong, edit the new SQL to be additive-only before commit (never recreate already-applied objects). Prefer generating against a real prior snapshot when available (`drizzle/`, agent-log stage 6).
+
 ## 2026-12-05: Scaffold CI needs fake Clerk/Neon env
 - **What happened:** After wiring `@clerk/nextjs` middleware and `ClerkProvider`, `next build` / typecheck expect `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY` and `CLERK_SECRET_KEY` even when no live Clerk project exists yet.
 - **Rule:** CI and local “compile-only” paths use documented placeholder env values (never real secrets); real keys stay in `.env.local` / Vercel / GitHub secrets (`.github/workflows/ci.yml`, `.env.example`).

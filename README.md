@@ -15,7 +15,7 @@ Individual project for the Agentic Software Engineering course (HIT).
 - Roadmap: [`docs/roadmap.md`](docs/roadmap.md)
 
 ## Status
-Spiral turn 1: hybrid framing v2 + spec v2 drafted (stage 3); **Next.js + Neon/Drizzle + Clerk stack scaffold** in progress (stage 4); CI gate in place; facility booking UI and domain logic not started.
+Spiral turn 1: hybrid framing v2 + spec v2; Next.js + Neon/Drizzle + Clerk scaffold on `main`; balance domain on `main`; **facility calendar vertical slice** (courts, parties, reservations + conflict rules, `/calendar` UI) in progress on `stage-6-facility-calendar`.
 
 ## Develop
 Node 22. `npm install`, then:
