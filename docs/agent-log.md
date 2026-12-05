@@ -17,6 +17,19 @@ One entry per agent run. Write it right after the run, not later.
 
 ---
 
+## 2026-12-05: Stage 5, pure team-balance domain
+- **Spec:** v1 (balanced split domain core); framing v2 for product context
+- **Prompt:** [`docs/prompts/stage-5-balance-domain.md`](prompts/stage-5-balance-domain.md)
+- **Asked the agent:** implement pure `balanceTeams` from spec v1 (tests first, Vitest + fast-check), branch `stage-5-balance-domain`, open PR without merging; leave Next/Neon/Clerk scaffold alone; keep a shared domain path.
+- **Plan:** `src/domain/balance.ts` (CLAUDE.md layout — shared by Vite now and Next later); tests in `tests/domain/balance.test.ts`; exhaustive unique partitions + seeded Mulberry32 ties; typed `BalanceOutcome` errors.
+- **Result:** branch `stage-5-balance-domain`. 25 unit/property tests green locally with typecheck, lint, format. No scaffold/stack migration files touched. No new dependencies.
+- **Gates:** local `typecheck`, `lint`, `test` (25/25), `format:check` exit 0; CI expected green on the PR.
+- **What I learned about the requirements:** spec v1 is silent on default seed (used `0`), on error code names (introduced four typed codes), and on within-team ordering (kept check-in order). Odd playing counts put `floor(n/2)` on team A. Path choice: stay under `src/domain` rather than inventing `packages/domain` while another worker owns the Next migration.
+- **Commit before run:** `91bd0d0`
+- **Run type:** Project coordinator assignment (hybrid MVP pickup-domain slice)
+
+---
+
 ## 2026-12-05: Stage 3, hybrid product framing (docs pivot)
 - **Spec:** framing v2 + spec v2 (draft); spec v1 retained as balance domain core
 - **Prompt:** [`docs/prompts/stage-3-hybrid-framing.md`](prompts/stage-3-hybrid-framing.md)
