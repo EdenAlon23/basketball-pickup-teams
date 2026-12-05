@@ -15,7 +15,7 @@ Individual project for the Agentic Software Engineering course (HIT).
 - Roadmap: [`docs/roadmap.md`](docs/roadmap.md)
 
 ## Status
-Spiral turn 1: hybrid framing v2 + spec v2; Next.js + Neon/Drizzle + Clerk scaffold on `main`; balance domain on `main`; **facility calendar vertical slice** (courts, parties, reservations + conflict rules, `/calendar` UI) in progress on `stage-6-facility-calendar`.
+Spiral turn 1: hybrid framing v2 + spec v2; Next.js + Neon/Drizzle + Clerk + facility calendar on `main`; FAQ assistant (`/assistant`, Resend escalation) on `stage-8-faq-assistant`.
 
 ## Develop
 Node 22. `npm install`, then:
@@ -31,5 +31,8 @@ Copy [`.env.example`](.env.example) to `.env.local` and fill:
 | `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY` | Clerk Dashboard → API keys | `dev` / `build` / signed-in UI |
 | `CLERK_SECRET_KEY` | Clerk Dashboard → API keys | middleware / server auth |
 | `DATABASE_URL` | Neon Console → connection string | migrations and DB-backed routes |
+| `RESEND_API_KEY` | Resend → API keys | FAQ assistant email (`POST /api/assistant/ask`) |
+| `RESEND_FROM_EMAIL` | Resend verified sender | same |
+| `ASSISTANT_INBOX_EMAIL` | defaults to `edenalon05@gmail.com` | escalation inbox override |
 
-Never commit `.env.local`. Set the same names in the Vercel project env for deploy.
+Never commit `.env.local`. Set the same names in the Vercel project env for deploy. FAQ search works without Resend; sending “Ask more” needs the Resend secrets above.
