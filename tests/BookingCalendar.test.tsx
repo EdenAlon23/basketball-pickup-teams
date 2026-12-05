@@ -17,10 +17,12 @@ vi.mock('react', async () => {
 });
 
 describe('BookingCalendar', () => {
-  it('renders the calendar heading and create form landmark', () => {
+  it('renders the calendar heading, facility maps section, and create form', () => {
     const html = renderToStaticMarkup(<BookingCalendar />);
     expect(html).toMatch(/<h1[^>]*>Court calendar<\/h1>/);
+    expect(html).toContain('Facility courts');
     expect(html).toContain('Create booking');
     expect(html).toContain('Book court');
+    expect(html).toContain('SMS notifications');
   });
 });
