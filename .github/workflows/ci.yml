@@ -1,5 +1,5 @@
-# CI gate: no change reaches main without passing typecheck, lint and unit tests.
-# Later stages add E2E + coverage (roadmap) and audit + secret scanning.
+# CI gate: typecheck, lint, unit tests, and Playwright smoke at 375px (no live secrets).
+# Later stages add coverage, audit, and secret scanning.
 name: CI
 
 on:
@@ -44,3 +44,36 @@ jobs:
 
       - name: Unit tests
         run: npm test
+
+  e2e:
+    name: Playwright smoke (375px)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY: pk_test_Y2ktcGxhY2Vob2xkZXItZm9yLWNpLW9ubHk
+      CLERK_SECRET_KEY: sk_test_Y2ktcGxhY2Vob2xkZXItZm9yLWNpLW9ubHk
+      DATABASE_URL: postgresql://ci:ci@127.0.0.1:5432/ci_placeholder
+      # Auth bypass + API mocks — never set on Vercel Production.
+      E2E_AUTH_BYPASS: '1'
+      NEXT_PUBLIC_E2E_AUTH_BYPASS: '1'
+    steps:
+      - name: Check out
+        uses: actions/checkout@v5
+
+      - name: Set up Node (from .nvmrc)
+        uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Install (clean, from lockfile)
+        run: npm ci
+
+      - name: Install Playwright Chromium
+        run: npx playwright install chromium --with-deps
+
+      - name: Build (E2E bypass baked into client)
+        run: npm run build
+
+      - name: E2E smoke
+        run: npm run e2e

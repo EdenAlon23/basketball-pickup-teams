@@ -6,7 +6,16 @@ import globals from 'globals';
 
 export default tseslint.config(
   {
-    ignores: ['dist', '.next', 'coverage', 'node_modules', 'playwright-report', 'test-results', 'drizzle/meta'],
+    ignores: [
+      'dist',
+      '.next',
+      'coverage',
+      'node_modules',
+      'playwright-report',
+      'test-results',
+      'drizzle/meta',
+      'scripts/**/*.mjs',
+    ],
   },
   js.configs.recommended,
   ...tseslint.configs.strictTypeChecked,
@@ -30,8 +39,19 @@ export default tseslint.config(
     },
   },
   {
-    files: ['*.config.{js,ts}', 'drizzle.config.ts', 'vitest.config.ts', 'next.config.ts'],
+    files: [
+      '*.config.{js,ts}',
+      'drizzle.config.ts',
+      'vitest.config.ts',
+      'next.config.ts',
+      'playwright.config.ts',
+      'scripts/**/*.{js,mjs,ts}',
+    ],
     languageOptions: { globals: { ...globals.node } },
+  },
+  {
+    files: ['e2e/**/*.{ts,tsx}'],
+    languageOptions: { globals: { ...globals.browser, ...globals.node } },
   },
   // Plain JS files (this config) are outside the TS program, so type-aware rules cannot run on them.
   { files: ['**/*.js'], ...tseslint.configs.disableTypeChecked },

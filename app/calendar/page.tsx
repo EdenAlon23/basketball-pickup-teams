@@ -2,11 +2,14 @@ import Link from 'next/link';
 import { auth } from '@clerk/nextjs/server';
 import { redirect } from 'next/navigation';
 import { BookingCalendar } from '@/components/BookingCalendar';
+import { isE2eAuthBypass } from '@/lib/e2eAuth';
 
 export default async function CalendarPage() {
-  const session = await auth();
-  if (!session.userId) {
-    redirect('/sign-in');
+  if (!isE2eAuthBypass()) {
+    const session = await auth();
+    if (!session.userId) {
+      redirect('/sign-in');
+    }
   }
 
   return (

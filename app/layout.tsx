@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import type { ReactNode } from 'react';
 import { ClerkProvider } from '@clerk/nextjs';
+import { isE2eAuthBypass } from '@/lib/e2eAuth';
 import './globals.css';
 
 export const metadata: Metadata = {
@@ -15,11 +16,16 @@ export const viewport: Viewport = {
 };
 
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
-  return (
-    <ClerkProvider>
-      <html lang="en">
-        <body>{children}</body>
-      </html>
-    </ClerkProvider>
+  const document = (
+    <html lang="en">
+      <body>{children}</body>
+    </html>
   );
+
+  // Playwright CI builds with E2E_AUTH_BYPASS so ClerkProvider is not required.
+  if (isE2eAuthBypass()) {
+    return document;
+  }
+
+  return <ClerkProvider>{document}</ClerkProvider>;
 }

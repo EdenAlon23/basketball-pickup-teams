@@ -61,8 +61,19 @@ a {
 
 .app-nav a,
 .app-nav :is(button, .cl-button) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   min-height: 44px;
   min-width: 44px;
+  padding: 0.6rem 1rem;
+  border-radius: 0.5rem;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  text-decoration: none;
+  color: var(--accent);
+  font: inherit;
+  cursor: pointer;
 }
 
 .stack-note {
@@ -220,6 +231,8 @@ button.ghost:disabled {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
+  min-width: 44px;
+  padding: 0.55rem 0.25rem;
 }
 
 .court-map-embed {

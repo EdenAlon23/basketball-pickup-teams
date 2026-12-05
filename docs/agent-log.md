@@ -4,6 +4,19 @@ One entry per agent run. Write it right after the run, not later.
 
 ---
 
+## 2026-12-05: Stage 10, polish and deploy readiness
+- **Spec:** framing v2 + spec v2 §2.5 (375px E2E, CI, deploy); hybrid MVP plan polish-deploy todo
+- **Prompt:** [`docs/prompts/stage-10-polish-deploy.md`](prompts/stage-10-polish-deploy.md)
+- **Asked the agent:** Playwright smoke at 375px (home/assistant/calendar/leaderboard) without live secrets; Neon demo seed; Vercel config + README deploy steps; quick tap-target polish; prompt + agent-log; branch `stage-10-polish-deploy`; open PR without merging; no paid services.
+- **Plan:** CI-only `E2E_AUTH_BYPASS` + Playwright API mocks; `scripts/seed-demo.sql` + `db:seed`; minimal `vercel.json` + README; CSS tap targets; document assumptions.
+- **Result:** branch `stage-10-polish-deploy`. Playwright smoke in CI (Chromium, 375px); demo seed for courts/groups/bookings; deploy docs for Vercel/Neon/Clerk; nav tap targets ≥44px. New dep: `@playwright/test` (E2E runner).
+- **Gates:** local `typecheck`, `lint`, `test`, `format:check`, `build` (with bypass), `e2e` expected green; CI unit job + e2e job.
+- **What I learned about the requirements:** full Clerk testing tokens / live Neon E2E are not required for this polish slice when bypass + mocks are documented; production must never set the bypass flags.
+- **Commit before run:** `5d5dd5e`
+- **Run type:** Project coordinator assignment (BPT-11 polish and deploy)
+
+---
+
 ## 2026-12-05: Stage 9, external integrations (no Stripe)
 - **Spec:** framing v2 + spec v2 §2.4 (Google Calendar, weather, Maps/Places, Twilio SMS); Resend already on main
 - **Prompt:** [`docs/prompts/stage-9-external-integrations.md`](prompts/stage-9-external-integrations.md)
