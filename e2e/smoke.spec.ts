@@ -1,0 +1,152 @@
+import { expect, test, type Page } from '@playwright/test';
+
+/** Stub signed-in calendar/leaderboard API payloads so UI smoke needs no Neon. */
+async function mockFacilityApis(page: Page): Promise<void> {
+  await page.route('**/api/me', async (route) => {
+    await route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify({
+        role: 'staff',
+        displayName: 'Demo Staff',
+        phoneE164: null,
+        smsOptIn: false,
+        rating: 5,
+      }),
+    });
+  });
+
+  await page.route('**/api/courts**', async (route) => {
+    await route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify({
+        courts: [
+          {
+            id: '11111111-1111-4111-8111-111111111101',
+            name: 'Main Court',
+            active: true,
+            isOutdoor: false,
+            locationNotes: 'Building A',
+            maps: null,
+          },
+        ],
+      }),
+    });
+  });
+
+  await page.route('**/api/groups**', async (route) => {
+    await route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify({
+        groups: [{ id: '11111111-1111-4111-8111-111111111201', name: 'Tuesday Run' }],
+      }),
+    });
+  });
+
+  await page.route('**/api/reservations**', async (route) => {
+    await route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify({
+        reservations: [
+          {
+            id: '11111111-1111-4111-8111-111111111301',
+            courtId: '11111111-1111-4111-8111-111111111101',
+            partyType: 'group',
+            groupId: '11111111-1111-4111-8111-111111111201',
+            individualId: null,
+            startsAt: '2030-01-07T18:00:00.000Z',
+            endsAt: '2030-01-07T20:00:00.000Z',
+            sessionType: 'pickup',
+            status: 'active',
+            title: 'Tuesday pickup',
+            googleCalendarEventId: null,
+          },
+        ],
+      }),
+    });
+  });
+
+  await page.route('**/api/weather**', async (route) => {
+    await route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify({
+        advisory: { level: 'none', message: 'Conditions look fine for outdoor play.' },
+      }),
+    });
+  });
+
+  await page.route('**/api/leaderboard**', async (route) => {
+    await route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify({
+        leaderboard: [
+          {
+            rank: 1,
+            profileId: '11111111-1111-4111-8111-111111111001',
+            displayName: 'Alex Guard',
+            rating: 7,
+            gamesPlayed: 4,
+            points: 48,
+            rebounds: 12,
+            assists: 15,
+          },
+        ],
+      }),
+    });
+  });
+
+  await page.route('**/api/me/history**', async (route) => {
+    await route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify({ rating: 5, history: [] }),
+    });
+  });
+}
+
+test.describe('Hybrid MVP smoke @ 375px', () => {
+  test('home shows brand and key nav', async ({ page }) => {
+    await page.goto('/');
+    await expect(page.getByRole('heading', { name: 'Pickup Teams', level: 1 })).toBeVisible();
+    await expect(page.getByRole('navigation', { name: 'Account' })).toBeVisible();
+    await expect(page.getByRole('link', { name: 'FAQ assistant' })).toBeVisible();
+    await expect(page.getByRole('link', { name: 'Court calendar' })).toBeVisible();
+    await expect(page.getByRole('link', { name: 'Leaderboard' })).toBeVisible();
+  });
+
+  test('assistant FAQ search returns curated answers', async ({ page }) => {
+    await page.goto('/assistant');
+    await expect(page.getByRole('heading', { name: 'FAQ assistant', level: 1 })).toBeVisible();
+
+    await page.getByLabel('Ask a question').fill('book a court');
+    await page.getByRole('button', { name: 'Search FAQ' }).click();
+
+    await expect(page.getByRole('region', { name: 'FAQ answers' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Suggested answers', level: 2 })).toBeVisible();
+  });
+
+  test('calendar renders day list with mocked bookings', async ({ page }) => {
+    await mockFacilityApis(page);
+    await page.goto('/calendar');
+
+    await expect(page.getByRole('heading', { name: 'Court calendar', level: 1 })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Bookings', level: 2 })).toBeVisible();
+    await expect(page.getByText('Tuesday pickup')).toBeVisible();
+    await expect(page.getByText(/Main Court · group · pickup/)).toBeVisible();
+  });
+
+  test('leaderboard renders standings with mocked rows', async ({ page }) => {
+    await mockFacilityApis(page);
+    await page.goto('/leaderboard');
+
+    await expect(page.getByRole('heading', { name: 'Leaderboard', level: 1 })).toBeVisible();
+    await expect(page.getByRole('region', { name: 'Standings' })).toBeVisible();
+    await expect(page.getByText('Alex Guard')).toBeVisible();
+    await expect(page.getByLabel('Rating 7')).toBeVisible();
+  });
+});

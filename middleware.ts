@@ -1,11 +1,20 @@
 import { clerkMiddleware } from '@clerk/nextjs/server';
+import { NextResponse } from 'next/server';
+import { isE2eAuthBypass } from '@/lib/e2eAuth';
 
 /**
  * Clerk session middleware (Core 3): no path-based matchers.
  * Protect individual pages/layouts/route handlers with `auth.protect()` when those
  * routes land in later stages. Public marketing + sign-in/up stay open.
+ *
+ * When `E2E_AUTH_BYPASS=1` (Playwright CI/local smoke only), skip Clerk so the app
+ * boots without live secrets. Never set that flag in Vercel Production.
  */
-export default clerkMiddleware();
+function e2ePassthroughMiddleware(): NextResponse {
+  return NextResponse.next();
+}
+
+export default isE2eAuthBypass() ? e2ePassthroughMiddleware : clerkMiddleware();
 
 export const config = {
   matcher: [

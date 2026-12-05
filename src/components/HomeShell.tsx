@@ -5,6 +5,8 @@ import { Show, SignInButton, UserButton } from '@clerk/nextjs';
 
 /** Placeholder mobile-first shell. Product screens arrive in later stages. */
 export function HomeShell() {
+  const e2eBypass = process.env.NEXT_PUBLIC_E2E_AUTH_BYPASS === '1';
+
   return (
     <main className="app">
       <h1>Pickup Teams</h1>
@@ -15,18 +17,27 @@ export function HomeShell() {
 
       <nav className="app-nav" aria-label="Account">
         <Link href="/assistant">FAQ assistant</Link>
-        <Show when="signed-out">
-          <SignInButton mode="modal">
-            <button type="button">Sign in</button>
-          </SignInButton>
-          <Link href="/sign-up">Create account</Link>
-        </Show>
-        <Show when="signed-in">
-          <Link href="/calendar">Court calendar</Link>
-          <Link href="/leaderboard">Leaderboard</Link>
-          <UserButton />
-          <Link href="/sign-in">Account</Link>
-        </Show>
+        {e2eBypass ? (
+          <>
+            <Link href="/calendar">Court calendar</Link>
+            <Link href="/leaderboard">Leaderboard</Link>
+          </>
+        ) : (
+          <>
+            <Show when="signed-out">
+              <SignInButton mode="modal">
+                <button type="button">Sign in</button>
+              </SignInButton>
+              <Link href="/sign-up">Create account</Link>
+            </Show>
+            <Show when="signed-in">
+              <Link href="/calendar">Court calendar</Link>
+              <Link href="/leaderboard">Leaderboard</Link>
+              <UserButton />
+              <Link href="/sign-in">Account</Link>
+            </Show>
+          </>
+        )}
       </nav>
 
       <p className="stack-note">
