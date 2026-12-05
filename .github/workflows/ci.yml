@@ -1,5 +1,5 @@
 # CI gate: no change reaches main without passing typecheck, lint and unit tests.
-# Later stages add E2E + coverage (17) and audit + secret scanning (25).
+# Later stages add E2E + coverage (roadmap) and audit + secret scanning.
 name: CI
 
 on:
@@ -18,6 +18,11 @@ jobs:
     name: Typecheck, lint, unit tests
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    env:
+      # Placeholders so Next/Clerk compile without real secrets. Never use these outside CI.
+      NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY: pk_test_Y2ktcGxhY2Vob2xkZXItZm9yLWNpLW9ubHk
+      CLERK_SECRET_KEY: sk_test_Y2ktcGxhY2Vob2xkZXItZm9yLWNpLW9ubHk
+      DATABASE_URL: postgresql://ci:ci@127.0.0.1:5432/ci_placeholder
     steps:
       - name: Check out
         uses: actions/checkout@v5
