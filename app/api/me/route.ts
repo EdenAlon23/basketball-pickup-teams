@@ -8,6 +8,7 @@ export async function GET() {
       id: profile.id,
       role: profile.role,
       displayName: profile.displayName,
+      rating: profile.rating,
     });
   } catch (error) {
     return jsonError(error);
