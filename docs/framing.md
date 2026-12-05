@@ -1,4 +1,10 @@
-# Framing — Pickup Teams
+# Framing — Pickup Teams (v1, superseded)
+
+> **Superseded by [`docs/framing-v2.md`](framing-v2.md).**  
+> Framing v1 is kept for the spiral history. The locked product is **hybrid**: facility ops (courts, groups, individuals, calendar, availability/conflicts) as core, plus pickup teams with leaderboard and NBA-app-style per-game personal stats. Stack and DoD live in framing v2 and [`docs/spec/spec-v2.md`](spec/spec-v2.md).  
+> Do not treat the out-of-scope list below as current product truth.
+
+---
 
 Framing document in the four parts of Chapter 6: problem statement, stakeholders, definition of done, out of scope.
 
