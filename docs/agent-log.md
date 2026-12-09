@@ -4,6 +4,19 @@ One entry per agent run. Write it right after the run, not later.
 
 ---
 
+## 2026-12-09: Stage 4b, reverse interview on spec v2 (scheduled agent run)
+- **Spec:** v2 (draft, under review) with framing v2; spec v1 for the balance core
+- **Prompt:** [`docs/prompts/stage-4b.md`](prompts/stage-4b.md) using [`reverse-interview.md`](prompts/reverse-interview.md)
+- **Asked the agent:** find what spec v2 leaves open; at most ten questions, most consequential first, each with the default an implementer would assume; no spec or code changes.
+- **Plan:** cross-check spec v2 criteria and its eight assumptions against merged code and the "learned" lines of the 2026-12-05 runs; rank data-model and authorization gaps above UI/integration defaults; name the code that already depends on each default.
+- **Result:** branch `stage-4b-reverse-interview`; [`docs/review/turn-1-questions.md`](review/turn-1-questions.md) with 10 questions (attendance/split persistence, rating scope, organizer, customer self-serve, clamp vs zero-sum, result correction, guests, conflict semantics, recurrence/time zone, integration choices) plus process notes. While checking Q9 found a real defect: `BookingCalendar` displays times in UTC. Not fixed here (docs-only stage); recorded for stage 6. No new dependencies.
+- **Gates:** local `npm ci`, `typecheck`, `lint`, `test` (140/140), `format:check` exit 0; CI on the PR.
+- **What I learned about the requirements:** spec v2 is most open exactly where the earlier runs moved fastest. Attendance and the team split are required to be server-side (§2.3.8–9) but exist only in browser state, and the result route trusts client-sent team sides, so DoD 7 ("clients cannot write ratings") is only partly true today. Criterion 6 offers two incompatible behaviours ("rejected or flagged"), and "zero-sum" cannot hold at the 1–10 clamp. All three need Eden's answer before spec v2.1.
+- **Commit before run:** `7c01053` (main after PR #14)
+- **Run type:** scheduled agent run. Stage 5 reminder sent to Eden (its "by" date, Dec 6, has passed).
+
+---
+
 ## 2026-12-05: Stage 15, desktop layout mode
 - **Spec:** framing v2 + Stitch brief; responsive shell upgrade (not a new product spec version)
 - **Prompt:** [`docs/prompts/stage-15-desktop-layout.md`](prompts/stage-15-desktop-layout.md)

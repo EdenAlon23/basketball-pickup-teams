@@ -5,6 +5,12 @@ Newest first. Each entry: date, what happened, the rule now in force (and where 
 
 ---
 
+## 2026-12-09: Running ahead of the spec turns assumptions into code
+- **What happened:** the turn-1 reverse interview ran after nine implementation runs had merged. Most of its ten questions were already answered silently in code (organizer = reservation creator, ±1 rating, UTC calendar display, client-side attendance), and one of those silent answers is a security gap: the result route accepts team sides from the client, which spec §2.3.9 rules out.
+- **Rule:** an agent decision the spec does not make is an open question, even after it merges. Each such decision goes into the next reverse interview with the file that depends on it, and code that disagrees with the answers is changed in the stage that writes the new spec version (`docs/review/turn-1-questions.md`, roadmap stage 6).
+
+---
+
 ## 2026-12-05: Phone-width shell leaves empty desktop gutters
 - **What happened:** Stage-14 Stitch shipped a centered `--st-shell: 26.5rem` column with a fixed bottom nav. On wide monitors that reads as a phone floating in empty side bars, even though the visual language was correct.
 - **Rule:** keep the mobile shell below 1024px; at desktop breakpoints widen the shell (~72rem), move primary nav to a sticky side rail, and expand grids (courts/tiles/rentals) in the same token system — do not invent a second brand surface (`app/stitch.css`, `src/components/stitch/AppShell.tsx`).
