@@ -6,8 +6,8 @@ conflict detection) as the core system of record, plus pickup teams with balance
 NBA-app-style per-game personal stats (post-game box scores). An in-app FAQ assistant can escalate questions
 by email to `edenalon05@gmail.com`.
 
-Read **`docs/framing-v2.md`** first (current framing), then the newest spec in `docs/spec/` (today: **`spec-v2.md`**
-for product; **`spec-v1.md`** still governs the pure balanced-split domain), then `docs/lessons-learned.md`.
+Read **`docs/framing-v2.md`** first (current framing), then the newest spec in `docs/spec/` (today: **`spec-v2.1.md`**,
+which amends **`spec-v2.md`** for product; **`spec-v1.md`** still governs the pure balanced-split domain), then `docs/lessons-learned.md`.
 Framing v1 (`docs/framing.md`) is historical only.
 
 ## Stack (and why)
