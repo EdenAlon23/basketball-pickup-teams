@@ -4,6 +4,19 @@ One entry per agent run. Write it right after the run, not later.
 
 ---
 
+## 2026-12-10: Stage 7, gate proof (scheduled agent run)
+- **Spec:** v1 (criterion 2, balance acceptance case) — no spec change
+- **Prompt:** [`docs/prompts/stage-7.md`](prompts/stage-7.md)
+- **Asked the agent:** break one test on a branch, open a PR, confirm CI is red, record the link, close without merging.
+- **Plan:** flip the spec v1 acceptance case "ratings 10..1 → ratingDiff 1" to expect 2; confirm red locally; push; read the CI job's step results; close unmerged. Log on a separate branch.
+- **Result:** [PR #16](https://github.com/EdenAlon23/basketball-pickup-teams/pull/16) (closed, not merged). Locally 1 failed / 21 passed, exit 1. CI [run 48614614634](https://github.com/EdenAlon23/basketball-pickup-teams/actions/runs/48614614634): job "Typecheck, lint, unit tests" **failed at the Unit tests step** (checkout, install, typecheck, lint green), so the red is caused by the broken test and nothing else. Playwright smoke stayed green (it does not run unit tests). `main` never received the broken commit. No new dependencies.
+- **Gates:** the gate fired as designed. But GitHub reported the PR as `mergeable_state: unstable`, not `blocked`: without branch protection a red check does not prevent the merge button.
+- **What I learned about the requirements:** "no gate, no merge" (framing DoD) needs both halves: the check going red (now proven) and `main` protection requiring it (roadmap stage 20, Eden). Until stage 20 is done the agent's own check of step results before merging is the only enforcement.
+- **Commit before run:** `e521db0` (main after PR #15)
+- **Run type:** scheduled agent run. Stage 5 still unanswered (by date Dec 6 passed): reminder sent to Eden again. Stage 6 skipped because it depends on stage 5.
+
+---
+
 ## 2026-12-09: Stage 4b, reverse interview on spec v2 (scheduled agent run)
 - **Spec:** v2 (draft, under review) with framing v2; spec v1 for the balance core
 - **Prompt:** [`docs/prompts/stage-4b.md`](prompts/stage-4b.md) using [`reverse-interview.md`](prompts/reverse-interview.md)

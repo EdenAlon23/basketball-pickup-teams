@@ -5,6 +5,12 @@ Newest first. Each entry: date, what happened, the rule now in force (and where 
 
 ---
 
+## 2026-12-10: A red check is not a blocked merge
+- **What happened:** the gate-proof PR (#16) failed CI at the Unit tests step as intended, yet GitHub showed it as `mergeable_state: unstable` — mergeable with a warning — because `main` has no branch protection.
+- **Rule:** prove a gate on both sides: the check must go red *and* the PR must become `blocked`. Re-run the gate proof after branch protection (roadmap stage 20) and expect `blocked` (`docs/agent-log.md`, stage 7).
+
+---
+
 ## 2026-12-09: Running ahead of the spec turns assumptions into code
 - **What happened:** the turn-1 reverse interview ran after nine implementation runs had merged. Most of its ten questions were already answered silently in code (organizer = reservation creator, ±1 rating, UTC calendar display, client-side attendance), and one of those silent answers is a security gap: the result route accepts team sides from the client, which spec §2.3.9 rules out.
 - **Rule:** an agent decision the spec does not make is an open question, even after it merges. Each such decision goes into the next reverse interview with the file that depends on it, and code that disagrees with the answers is changed in the stage that writes the new spec version (`docs/review/turn-1-questions.md`, roadmap stage 6).
