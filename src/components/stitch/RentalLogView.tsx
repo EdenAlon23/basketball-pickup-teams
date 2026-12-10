@@ -4,14 +4,12 @@ import Link from 'next/link';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { AppShell } from './AppShell';
 import { DEMO_RENTALS, type DemoRental } from './demo-data';
+import { formatFacilityTime } from '@/lib/facilityTime';
 
 type Filter = 'all' | 'active' | 'upcoming' | 'completed';
 
 function formatWindow(startsAt: string, endsAt: string): string {
-  const start = new Date(startsAt);
-  const end = new Date(endsAt);
-  const opts: Intl.DateTimeFormatOptions = { hour: '2-digit', minute: '2-digit' };
-  return `${start.toLocaleTimeString([], opts)} – ${end.toLocaleTimeString([], opts)}`;
+  return `${formatFacilityTime(startsAt)} – ${formatFacilityTime(endsAt)}`;
 }
 
 function durationLabel(startsAt: string, endsAt: string): string {

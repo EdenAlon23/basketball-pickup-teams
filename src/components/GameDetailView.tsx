@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { useCallback, useEffect, useMemo, useState } from 'react';
+import { formatFacilityDateTime } from '@/lib/facilityTime';
 
 type BoxScore = {
   id?: string;
@@ -58,13 +59,7 @@ function formatPlayedAt(iso: string | null): string {
   if (!iso) {
     return 'Pickup game';
   }
-  return new Date(iso).toLocaleString(undefined, {
-    weekday: 'short',
-    month: 'short',
-    day: 'numeric',
-    hour: '2-digit',
-    minute: '2-digit',
-  });
+  return formatFacilityDateTime(iso);
 }
 
 function winnerLabel(winner: Game['winner']): string {

@@ -2,7 +2,7 @@
 
 Spiral turn: 1 · Draft under review: [`spec-v2.md`](../spec/spec-v2.md) (with [`framing-v2.md`](../framing-v2.md))
 Prompt: [`reverse-interview.md`](../prompts/reverse-interview.md) · Task: [`stage-4b.md`](../prompts/stage-4b.md)
-Asked by: scheduled agent run, 2026-12-09 · Answered by: **Eden** (roadmap stage 5)
+Asked by: scheduled agent run, 2026-12-09 · Answered by: **Eden**, 2026-12-10 — "Accept the default" for all ten (roadmap stage 5)
 
 **How to answer:** edit this file on GitHub, write under each `Answer:` line, commit. A short answer is fine
 ("Accept the default" counts). The next agent stage (6) turns these answers into `docs/spec/spec-v2.1.md`
@@ -28,7 +28,7 @@ server-side", but the spec defines no data for either, and does not say who may 
   edit anyone's; the split is computed by a server route from `in` rows and stored in `team_assignments`;
   the result route only accepts players from that stored split.
 
-Answer:
+Answer: Accept the default. (Eden, 2026-12-10, given to the agent in the scheduled-run session and recorded here by it.)
 
 ### 2. Is a rating one number per player, or one per group?
 Spec §2.3 criterion 11: "leaderboard … for the group (and optionally facility-wide)". A player in two groups
@@ -40,7 +40,7 @@ either carries one rating everywhere, or a separate rating in each group.
 - **Default if not asked:** keep one global rating per player; the group leaderboard is the global rating filtered
   to that group's members.
 
-Answer:
+Answer: Accept the default. (Eden, 2026-12-10, given to the agent in the scheduled-run session and recorded here by it.)
 
 ### 3. Who is the organizer of a pickup session, and what may only the organizer do?
 Spec assumption 6 says the organizer is "a customer with group privileges", but groups have no owner or
@@ -52,7 +52,7 @@ member list, so "group privileges" has nothing to attach to.
 - **Default if not asked:** keep "creator of the pickup reservation = organizer", single organizer, staff can do
   everything an organizer can; no group membership table in this turn.
 
-Answer:
+Answer: Accept the default. (Eden, 2026-12-10, given to the agent in the scheduled-run session and recorded here by it.)
 
 ### 4. What may a customer book or change on the calendar without staff?
 Criterion 2 allows customers "allowed self-serve flows" but never lists them.
@@ -63,7 +63,7 @@ Criterion 2 allows customers "allowed self-serve flows" but never lists them.
 - **Default if not asked:** keep that; customers may also create a **pickup** session for a group only if staff
   allows it later (not in this turn).
 
-Answer:
+Answer: Accept the default. (Eden, 2026-12-10, given to the agent in the scheduled-run session and recorded here by it.)
 
 ### 5. Rating rule: starting value, step size, and the 1–10 clamp
 Criterion 10 says "zero-sum", spec v1 says ratings are integers 1–10, and neither gives a start value or how much a
@@ -76,7 +76,7 @@ win moves a rating. At the edges (a 10 who wins, a 1 who loses) the clamp makes 
   applied deltas are recorded". The alternative is decimal Elo-style ratings, which spec v1 pitfalls already
   anticipate.
 
-Answer:
+Answer: Accept the default. (Eden, 2026-12-10, given to the agent in the scheduled-run session and recorded here by it.)
 
 ### 6. Can a result or a box score be corrected after it is recorded?
 Criterion 10 makes rating history append-only but says nothing about fixing a wrong winner or a typo in points.
@@ -88,7 +88,7 @@ Criterion 10 makes rating history append-only but says nothing about fixing a wr
   (history stays append-only) and lets the result be recorded again; box-score typos are editable by staff
   without touching ratings.
 
-Answer:
+Answer: Accept the default. (Eden, 2026-12-10, given to the agent in the scheduled-run session and recorded here by it.)
 
 ### 7. Can occasional players without an account be checked in?
 Framing lists "occasional / new players — join easily", but every player in a split and a box score must be
@@ -99,7 +99,7 @@ a `profiles` row, which requires a Clerk sign-up.
 - **Default if not asked:** the organizer may add a named guest with the default rating; guests get no
   leaderboard row and no rating history until they sign up and the record is linked.
 
-Answer:
+Answer: Accept the default. (Eden, 2026-12-10, given to the agent in the scheduled-run session and recorded here by it.)
 
 ### 8. What exactly is a calendar conflict?
 Criterion 6 says overlaps are "rejected **or** returned as a typed conflict" — two different behaviours.
@@ -111,7 +111,7 @@ It is also silent on touching slots (19:00–20:00 and 20:00–21:00), a buffer 
 - **Default if not asked:** keep all of that, and add the database exclusion constraint in the stage-12
   migration so two simultaneous requests cannot both succeed.
 
-Answer:
+Answer: Accept the default. (Eden, 2026-12-10, given to the agent in the scheduled-run session and recorded here by it.)
 
 ### 9. Are pickup sessions one-off, or recurring (e.g. every Tuesday 20:00)? And which time zone?
 "Recurring pickup groups" is the core of framing v1 and v2, but the spec has only single reservations and
@@ -124,7 +124,7 @@ never names a time zone.
 - **Default if not asked:** one-off sessions this turn (staff or organizer re-creates each week); store UTC,
   display in `Asia/Jerusalem`; recurrence deferred to spec v4 after real use (roadmap stage 21).
 
-Answer:
+Answer: Accept the default. (Eden, 2026-12-10, given to the agent in the scheduled-run session and recorded here by it.)
 
 ### 10. Integrations: whose Google Calendar, which SMS events, which weather provider?
 Criteria 13, 14 and 16 leave three choices open: calendar for "connected accounts (staff and/or customer)",
@@ -136,7 +136,7 @@ SMS for "at least one" path, and weather provider left to "the integration stage
   lat/lng); Resend for email (agent-log stages 8–9).
 - **Default if not asked:** keep all four; per-user calendar sync deferred.
 
-Answer:
+Answer: Accept the default. (Eden, 2026-12-10, given to the agent in the scheduled-run session and recorded here by it.)
 
 ---
 

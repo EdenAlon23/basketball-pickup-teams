@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { useCallback, useEffect, useState } from 'react';
+import { formatFacilityDateTime } from '@/lib/facilityTime';
 
 type LeaderboardRow = {
   rank: number;
@@ -43,12 +44,7 @@ function formatPlayedAt(iso: string | null): string {
   if (!iso) {
     return '—';
   }
-  return new Date(iso).toLocaleString(undefined, {
-    month: 'short',
-    day: 'numeric',
-    hour: '2-digit',
-    minute: '2-digit',
-  });
+  return formatFacilityDateTime(iso);
 }
 
 /** Mobile-first group/facility leaderboard plus personal game history. */

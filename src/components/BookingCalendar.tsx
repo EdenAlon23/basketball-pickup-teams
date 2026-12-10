@@ -3,6 +3,7 @@
 import { useRouter } from 'next/navigation';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { CourtLocation } from '@/components/CourtLocation';
+import { formatFacilityTime } from '@/lib/facilityTime';
 
 type MapsLinks = {
   openUrl: string;
@@ -55,12 +56,7 @@ function todayUtcDay(): string {
 }
 
 function formatTime(iso: string): string {
-  return new Date(iso).toLocaleTimeString(undefined, {
-    hour: '2-digit',
-    minute: '2-digit',
-    timeZone: 'UTC',
-    hour12: false,
-  });
+  return formatFacilityTime(iso);
 }
 
 function errorMessageFromBody(data: unknown, status: number): string {

@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { useCallback, useEffect, useState } from 'react';
 import { AppShell } from './AppShell';
 import { DEMO_LEADERBOARD } from './demo-data';
+import { formatFacilityDay } from '@/lib/facilityTime';
 
 type Tab = 'leaderboard' | 'box';
 
@@ -57,12 +58,7 @@ export function StatsView() {
           setHistory(
             items.map((item) => ({
               gameId: item.game.id,
-              label: item.game.playedAt
-                ? new Date(item.game.playedAt).toLocaleString(undefined, {
-                    month: 'short',
-                    day: 'numeric',
-                  })
-                : 'Game',
+              label: item.game.playedAt ? formatFacilityDay(item.game.playedAt) : 'Game',
               points: item.boxScore.points,
               rebounds: item.boxScore.rebounds ?? 0,
               assists: item.boxScore.assists ?? 0,
