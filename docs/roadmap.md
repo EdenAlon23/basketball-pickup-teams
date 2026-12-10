@@ -18,7 +18,7 @@ Assistant: FAQ + email to `edenalon05@gmail.com`. Render Pro optional later only
 - [x] 3. [agent] from Dec 5. **Hybrid pivot (docs):** `docs/framing-v2.md`, `docs/spec/spec-v2.md`, update `CLAUDE.md` + this roadmap; prompt + agent-log. (Former stage 3 reverse-interview on pickup-only v1 is superseded; re-open questions against v2 next.)
 - [x] 4. [agent] from Dec 5. **Stack scaffold (hybrid MVP):** migrate Vite → Next.js App Router; Neon + Drizzle first migration (`profiles` / Clerk roles); Clerk wiring + `.env.example`; CI still green. Branch `stage-4-stack-scaffold`. (Course reverse-interview on v2 moved to 4b.)
 - [x] 4b. [agent] from Dec 5. Reverse interview on framing v2 / spec v2 (`docs/prompts/reverse-interview.md`) → `docs/review/turn-1-questions.md`.
-- [ ] 5. [Eden] by Dec 6. Answer `docs/review/turn-1-questions.md` (confirm assumptions in spec v2: weather provider, organizer-as-customer; ORM/Next choices now landed as Drizzle + Next).
+- [x] 5. [Eden] by Dec 6. Answer `docs/review/turn-1-questions.md` (confirm assumptions in spec v2: weather provider, organizer-as-customer; ORM/Next choices now landed as Drizzle + Next).
 - [ ] 6. [agent] from Dec 6. Write `docs/spec/spec-v2.1.md` from the answers (approved hybrid product slice), then implement `src/domain/balance.ts` from spec v1 criteria, tests first.
 - [x] 7. [agent] from Dec 6. Gate proof: break one test on a branch, open a PR, confirm CI is red, record the link, close without merging.
 - [ ] 8. [agent] from Dec 7. Draft `docs/spec/spec-v3.md`: Neon schema (courts, parties, calendar, attendance, games, ratings, player_game_stats), Clerk role model, Vercel API routes, screens.
