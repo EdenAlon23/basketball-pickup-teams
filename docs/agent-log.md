@@ -4,6 +4,19 @@ One entry per agent run. Write it right after the run, not later.
 
 ---
 
+## 2026-12-10: Stage 6, spec v2.1 from turn-1 answers (agent run, same session as stage 7)
+- **Spec:** v2.1 (new; amends v2) + v1 for the balance core
+- **Prompt:** [`docs/prompts/stage-6.md`](prompts/stage-6.md)
+- **Asked the agent:** after Eden answered stage 5 ("Accept the default") in the session, record the answers, write spec v2.1 from them, and change code that disagrees where no new tables or routes are needed; verify `balance.ts` against spec v1.
+- **Plan:** answers recorded under all ten questions with attribution; spec v2.1 as a decision table D1–D11 with "met on main" or the roadmap stage that delivers it, plus rewritten criteria; tests first for a shared `Asia/Jerusalem` formatter, then switch five views to it.
+- **Result:** branch `stage-6-spec-v2-1`. `docs/spec/spec-v2.1.md`; `src/lib/facilityTime.ts` + 6 tests (winter/summer DST, past-midnight local, process-zone independence checked under `TZ=America/New_York`); BookingCalendar (was UTC), GameDetail, Leaderboard, Stats and RentalLog views now display facility time. `balance.ts` unchanged: its 22 spec-v1 tests pass. CLAUDE.md points to spec v2.1. No new dependencies.
+- **Gates:** local `typecheck`, `lint`, `test` (146/146), `format:check`, `build` exit 0. Local E2E could not launch a browser (sandbox Chromium build ≠ repo Playwright version) — environment, not a test failure; E2E runs in CI.
+- **What I learned about the requirements:** of ten accepted defaults, five were already met, one was a one-file display fix, and four (server-side attendance/split, result void, guests, DB exclusion constraint) need tables and routes, so they are assigned to stages 12–13 instead of being squeezed into a spec stage. D1 is a security gap, not a feature: until stage 13 the result route still trusts client-sent teams. Calendar *day* boundaries are still UTC; spec v2.1 assigns them to stage 13.
+- **Commit before run:** `3b6b5c8` (main after PR #17)
+- **Run type:** agent run continued in the scheduled session after Eden's live answer.
+
+---
+
 ## 2026-12-10: Stage 7, gate proof (scheduled agent run)
 - **Spec:** v1 (criterion 2, balance acceptance case) — no spec change
 - **Prompt:** [`docs/prompts/stage-7.md`](prompts/stage-7.md)

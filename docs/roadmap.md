@@ -3,7 +3,7 @@
 Aligned to the course schedule: each stage starts no earlier than its date, so the project follows the same steps
 in the same weeks as the class. Product complete by **Jan 5, 2027**; presentations on **Jan 12, 2027**.
 
-Product frame (locked): **hybrid** facility ops + pickup teams — see [`framing-v2.md`](framing-v2.md) and [`spec/spec-v2.md`](spec/spec-v2.md).
+Product frame (locked): **hybrid** facility ops + pickup teams — see [`framing-v2.md`](framing-v2.md), [`spec/spec-v2.md`](spec/spec-v2.md) and its turn-1 amendment [`spec/spec-v2.1.md`](spec/spec-v2.1.md).
 Stack (locked): **Vercel** (site + API), **Neon** Postgres (migrations; Drizzle or Prisma), **Clerk** (staff vs customer).
 Integrations: Google Calendar, weather, Maps/Places, Twilio SMS, Resend or SendGrid. No Stripe.
 Assistant: FAQ + email to `edenalon05@gmail.com`. Render Pro optional later only.
@@ -19,7 +19,7 @@ Assistant: FAQ + email to `edenalon05@gmail.com`. Render Pro optional later only
 - [x] 4. [agent] from Dec 5. **Stack scaffold (hybrid MVP):** migrate Vite → Next.js App Router; Neon + Drizzle first migration (`profiles` / Clerk roles); Clerk wiring + `.env.example`; CI still green. Branch `stage-4-stack-scaffold`. (Course reverse-interview on v2 moved to 4b.)
 - [x] 4b. [agent] from Dec 5. Reverse interview on framing v2 / spec v2 (`docs/prompts/reverse-interview.md`) → `docs/review/turn-1-questions.md`.
 - [x] 5. [Eden] by Dec 6. Answer `docs/review/turn-1-questions.md` (confirm assumptions in spec v2: weather provider, organizer-as-customer; ORM/Next choices now landed as Drizzle + Next).
-- [ ] 6. [agent] from Dec 6. Write `docs/spec/spec-v2.1.md` from the answers (approved hybrid product slice), then implement `src/domain/balance.ts` from spec v1 criteria, tests first.
+- [x] 6. [agent] from Dec 6. Write `docs/spec/spec-v2.1.md` from the answers (approved hybrid product slice), then implement `src/domain/balance.ts` from spec v1 criteria, tests first.
 - [x] 7. [agent] from Dec 6. Gate proof: break one test on a branch, open a PR, confirm CI is red, record the link, close without merging.
 - [ ] 8. [agent] from Dec 7. Draft `docs/spec/spec-v3.md`: Neon schema (courts, parties, calendar, attendance, games, ratings, player_game_stats), Clerk role model, Vercel API routes, screens.
 

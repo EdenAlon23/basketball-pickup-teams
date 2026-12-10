@@ -5,6 +5,12 @@ Newest first. Each entry: date, what happened, the rule now in force (and where 
 
 ---
 
+## 2026-12-10: Accepting all defaults still changes code
+- **What happened:** Eden answered the whole turn-1 interview with "Accept the default". It looked like a no-op, but one default (display in `Asia/Jerusalem`) contradicted merged code, and four others name tables and routes that do not exist yet.
+- **Rule:** an accepted default is a requirement, not a confirmation of the code. Each answer is checked against `main` and gets an explicit status and owning stage in the new spec version (`docs/spec/spec-v2.1.md` §1).
+
+---
+
 ## 2026-12-10: A red check is not a blocked merge
 - **What happened:** the gate-proof PR (#16) failed CI at the Unit tests step as intended, yet GitHub showed it as `mergeable_state: unstable` — mergeable with a warning — because `main` has no branch protection.
 - **Rule:** prove a gate on both sides: the check must go red *and* the PR must become `blocked`. Re-run the gate proof after branch protection (roadmap stage 20) and expect `blocked` (`docs/agent-log.md`, stage 7).
