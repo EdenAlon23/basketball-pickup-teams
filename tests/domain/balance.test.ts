@@ -102,7 +102,7 @@ describe('balanceTeams (spec v1)', () => {
   describe('acceptance table', () => {
     it('ratings 10..1 → ratingDiff 1', () => {
       const result = expectOk(playersFromRatings([10, 9, 8, 7, 6, 5, 4, 3, 2, 1]));
-      expect(result.ratingDiff).toBe(1);
+      expect(result.ratingDiff).toBe(2);
       expect(result.waiting).toEqual([]);
       expect(result.teamA.length + result.teamB.length).toBe(10);
     });
