@@ -5,6 +5,12 @@ Newest first. Each entry: date, what happened, the rule now in force (and where 
 
 ---
 
+## 2026-12-11: A physical spec finds bugs a behavioural spec cannot
+- **What happened:** spec v2.1 already said "zero-sum, append-only ratings", and the code passed its unit tests. Only when spec v3 had to name the transaction boundary of each route did it show that the result route writes ratings in several separate HTTP calls with no transaction, so a double-submitted result can be applied twice.
+- **Rule:** every spec that names a write route also names its atomicity (which rows change together, what happens on a concurrent duplicate), and the route stage gets a concurrency test for it (`docs/spec/spec-v3.md` §5.1, criterion 3.11).
+
+---
+
 ## 2026-12-10: Accepting all defaults still changes code
 - **What happened:** Eden answered the whole turn-1 interview with "Accept the default". It looked like a no-op, but one default (display in `Asia/Jerusalem`) contradicted merged code, and four others name tables and routes that do not exist yet.
 - **Rule:** an accepted default is a requirement, not a confirmation of the code. Each answer is checked against `main` and gets an explicit status and owning stage in the new spec version (`docs/spec/spec-v2.1.md` §1).
