@@ -4,6 +4,19 @@ One entry per agent run. Write it right after the run, not later.
 
 ---
 
+## 2026-12-11: Stage 8, draft spec v3 (scheduled agent run)
+- **Spec:** v3 (new, draft; opens spiral turn 2) on top of approved v2.1; v1 for the balance core
+- **Prompt:** [`docs/prompts/stage-8.md`](prompts/stage-8.md)
+- **Asked the agent:** draft `docs/spec/spec-v3.md`: Neon schema (courts, parties, calendar, attendance, games, ratings, player_game_stats), Clerk role model, Vercel API routes, screens.
+- **Plan:** inventory `main` (migrations 0000–0003, 15 route files and their guards, 12 pages and whether they read live APIs or demo data); mark every table, route and screen as exists / changes / new; express spec v2.1 D1, D6, D7, D8 as tables and constraints; write a permission matrix the stage-13 authorization tests can be read from; put every gap the earlier specs leave open into §9 as a question with the default assumed. Docs only.
+- **Result:** branch `stage-8-spec-v3`. `docs/spec/spec-v3.md`: 14 testable criteria (3.1–3.14); physical schema with five new tables (`guests`, `session_attendance`, `team_splits`, `team_assignments`, `game_results`), changes to five existing ones (exclusion constraint with `btree_gist`, append-only trigger on `rating_history`, participant check profile-or-guest, one-individual-per-profile index, numeric court coordinates); 4-actor permission matrix; 30-row route table (9 new, 6 changed) with typed error codes; screen table; 11 open questions. CLAUDE.md points at v3 as draft. No code, schema or migration changes; no new dependencies.
+- **Gates:** local `npm ci`, `typecheck`, `lint`, `test` (146/146), `format:check` exit 0 (docs are excluded from Prettier by `.prettierignore`); CI on the PR.
+- **What I learned about the requirements:** writing the physical schema surfaced three problems no earlier spec named. (1) `POST /api/games/[id]/result` writes box scores, rating rows, profile ratings and the game status one after another on the Neon HTTP driver, with no transaction: a double-tap can apply ratings twice, so "zero-sum, append-only" also needs atomicity (criterion 3.11, interactive transaction in stage 13). (2) `groups` has no members, so "the group's players" (D2) and "who may mark attendance" have no data behind them (Q-2). (3) `drizzle/meta` has a snapshot only for 0001 while four migrations are journaled, so the next `db:generate` would re-emit applied tables. The scheduled prompt still describes React + Supabase Edge Functions; CLAUDE.md (Next.js/Neon/Clerk) was followed.
+- **Commit before run:** `0d517dc` (main after PR #18)
+- **Run type:** scheduled agent run
+
+---
+
 ## 2026-12-10: Stage 6, spec v2.1 from turn-1 answers (agent run, same session as stage 7)
 - **Spec:** v2.1 (new; amends v2) + v1 for the balance core
 - **Prompt:** [`docs/prompts/stage-6.md`](prompts/stage-6.md)
